@@ -41,4 +41,21 @@ with cf.ThreadPoolExecutor(max_workers=16) as pool:
     assert all(r['bonus']==(2 if r['key'] in ('joan','samira') else 0) for r in final['rows'])
     reset=api('reset',host)
     assert reset['stage']==0 and reset['total']==0 and reset['n']==35 and reset['votes']==[0,0,0]
+host=api('create')
+players=[api('join',code=host['code']) for _ in range(7)]
+joan=next(p for p in players if api('state',p)['me']['profile']['key']=='joan')
+api('next',host,stage=0)
+assert api('choose',joan,stage=1,option=1)['me']['cash']==1
+api('next',host,stage=1)
+assert api('choose',joan,stage=2,option=1)['me']['cash']==0
+api('next',host,stage=2)
+assert 'error' in api('choose',joan,stage=3,option=0)
+assert 'error' in api('choose',joan,stage=3,option=1)
+housing=api('choose',joan,stage=3,option=3)
+assert housing['me']['cash']==1 and housing['me']['history']['3']['points']==-1
+api('next',host,stage=3)
+row=next(r for r in api('state',joan)['comparison'] if r['key']=='joan')
+assert row['cash']==1 and row['history']['3']['option']==3
+assert api('choose',joan,stage=4,option=0)['me']['cash']==0
+print('OK · tercera ronda: sortida amb zero fitxes, costos respectats i efecte a la ronda 4')
 print('OK · 35 clients concurrents, límit 35, control docent, 140 decisions, duplicats rebutjats, vot 25/10/0, resultat, bonificacions i reinici')

@@ -55,14 +55,14 @@ def act(data):
         room.update(stage=0,deck=[])
     elif action=='choose' and player:
         option=data.get('option')
-        if not (1<=stage<=4 and data.get('stage')==stage and type(option)==int and 0<=option<3):
+        if not (1<=stage<=4 and data.get('stage')==stage and type(option)==int and 0<=option<len(MODEL['rounds'][stage-1]['options'])):
             raise ValueError('La ronda ha canviat.')
         if stage in player['history']: raise ValueError('La decisió ja està registrada.')
         choice=MODEL['rounds'][stage-1]['options'][option]
         if player['cash']<choice['cost']: raise ValueError('No teniu prou fitxes.')
-        effect=choice['effects'].get(player['profile']['key'],[0,'S’aplica el resultat general.'])
+        effect=choice['effects'].get(player['profile']['key'],[0,choice['effect']])
         points=choice['points']+effect[0]
-        player['cash']-=choice['cost']
+        player['cash']+=choice.get('gain',0)-choice['cost']
         player['score']+=points
         player['history'][stage]={'option':option,'points':points,'why':effect[1]}
     elif action=='vote' and player:
@@ -86,7 +86,8 @@ def act(data):
     for row in rows:
         profile=next(p for p in MODEL['profiles'] if p['key']==row['key'])
         history={i:v for i,v in row['history'].items() if i<stage}
-        spent=sum(MODEL['rounds'][i-1]['options'][v['option']]['cost'] for i,v in history.items())
+        choices=[MODEL['rounds'][i-1]['options'][v['option']] for i,v in history.items()]
+        spent=sum(o['cost']-o.get('gain',0) for o in choices)
         closed_rows.append({
             'id':row['id'],'key':row['key'],'name':row['name'],'initial':profile['cash'],
             'cash':profile['cash']-spent,'score':sum(v['points'] for v in history.values()),

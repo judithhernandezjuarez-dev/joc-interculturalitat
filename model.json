@@ -109,7 +109,7 @@
   "rounds": [
     {
       "title": "1. Trobar feina",
-      "story": "Una empresa cerca personal administratiu. Teniu poc temps i cal decidir com accedir a la primera entrevista.",
+      "story": "Teniu fins avui al migdia per buscar ingressos. La selecció, la trobada amb el contacte i l’orientació coincideixen amb un torn remunerat. Només podeu fer una cosa. Si prioritzeu el torn, l’oferta d’administració es tanca avui.",
       "options": [
         {
           "label": "Enviar el currículum directament",
@@ -124,7 +124,9 @@
               -3,
               "Aquesta oferta requereix una autorització de treball vigent."
             ]
-          }
+          },
+          "risk": "Arribeu a temps a la selecció, però gasteu una fitxa i perdeu el torn remunerat.",
+          "effect": "Entreu al filtre de currículums."
         },
         {
           "label": "Demanar una presentació a un contacte",
@@ -139,19 +141,37 @@
               -2,
               "La recomanació permet parlar amb l’empresa, però l’oferta formal requereix autorització."
             ]
-          }
+          },
+          "risk": "La presentació us posa en contacte amb l’empresa, però costa dues fitxes i perdeu el torn.",
+          "effect": "Aconseguiu una presentació a l’empresa."
         },
         {
           "label": "Assistir a una sessió oberta d’orientació",
           "cost": 0,
           "points": 1,
-          "effects": {}
+          "effects": {},
+          "risk": "Conserveu les fitxes i obteniu orientació. La candidatura d’avui us passa per davant.",
+          "effect": "Sortiu amb orientació, però sense entrevista per a aquesta oferta."
+        },
+        {
+          "label": "Acceptar el torn puntual i deixar passar l’oferta",
+          "cost": 0,
+          "gain": 1,
+          "points": 0,
+          "effect": "Guanyeu una fitxa en una tasca remunerada de l’entitat del barri que no forma part de la selecció. L’oferta d’administració tanca abans que acabeu.",
+          "effects": {
+            "samira": [
+              0,
+              "La tasca remunerada requereix autorització. Feu una tasca de suport a la xarxa veïnal i rebeu una fitxa de suport del joc. L’oferta d’administració tanca."
+            ]
+          },
+          "risk": "Guanyeu una fitxa en una tasca remunerada de l’entitat del barri que no forma part de la selecció. L’oferta d’administració tanca abans que acabeu."
         }
       ]
     },
     {
       "title": "2. Acreditar experiència",
-      "story": "Una oficina d’ocupació obre un itinerari qualificat. Una plaça demana acreditar el títol. Hi ha un itinerari alternatiu amb una prova pràctica.",
+      "story": "L’itinerari qualificat tanca avui i la prova pràctica es fa a la mateixa hora. La setmana vinent haureu de buscar allotjament. Les fitxes que gasteu ara no les tindreu quan hàgiu de fer aquella tria.",
       "options": [
         {
           "label": "Presentar l’expedient per a la plaça qualificada",
@@ -170,7 +190,9 @@
               -2,
               "L’expedient permet orientació, però la plaça formal demana una autorització vigent."
             ]
-          }
+          },
+          "risk": "Aposteu per la plaça qualificada. Si el títol queda pendent de reconeixement, perdreu igualment tres fitxes.",
+          "effect": "La vostra acreditació permet optar a la plaça qualificada."
         },
         {
           "label": "Fer una prova pràctica en l’itinerari alternatiu",
@@ -185,19 +207,32 @@
               1,
               "La prova valora l’experiència de magatzem."
             ]
-          }
+          },
+          "risk": "Gasteu una fitxa per demostrar el que sabeu fer, però renuncieu a la plaça qualificada.",
+          "effect": "La prova us acredita per a l’itinerari alternatiu."
         },
         {
           "label": "Reservar les fitxes i usar assessorament obert",
           "cost": 0,
           "points": 1,
-          "effects": {}
+          "effects": {},
+          "risk": "Conserveu el pressupost per a l’habitatge i obteniu assessorament. Les places d’avui es tanquen.",
+          "effect": "Us endueu una orientació per a la pròxima convocatòria."
+        },
+        {
+          "label": "Acceptar una activitat no qualificada amb suport de transport",
+          "cost": 0,
+          "gain": 1,
+          "points": 0,
+          "effect": "El suport de transport allibera una fitxa per a l’habitatge. Perdeu la convocatòria i no s’avalua la vostra experiència.",
+          "effects": {},
+          "risk": "El suport de transport allibera una fitxa per a l’habitatge. Perdeu la convocatòria i no s’avalua la vostra experiència."
         }
       ]
     },
     {
       "title": "3. Buscar habitatge",
-      "story": "Un anunci de lloguer privat demana documents i una visita. També podeu provar una borsa amb criteris escrits o una opció temporal.",
+      "story": "Aquesta nit heu de deixar l’habitació. Podeu arriscar-vos amb una visita, fer cua a la borsa, demanar un sofà o marxar a un allotjament d’emergència lluny del barri. Només podeu activar una via abans que es tanquin.",
       "options": [
         {
           "label": "Assistir a la visita del lloguer privat",
@@ -220,13 +255,17 @@
               -3,
               "L’agència aplica un filtre acumulat d’ingressos, documentació i origen percebut."
             ]
-          }
+          },
+          "risk": "Pagueu el desplaçament i les gestions. Si us rebutgen, perdreu les fitxes i l’oportunitat d’entrar avui a la borsa.",
+          "effect": "La visita us permet accedir al lloguer en aquesta simulació."
         },
         {
           "label": "Sol·licitar plaça en una borsa amb criteris escrits",
           "cost": 1,
           "points": 2,
-          "effects": {}
+          "effects": {},
+          "risk": "Pagueu una fitxa i perdeu la visita. La borsa aplica criteris escrits, però només us ofereix una plaça provisional.",
+          "effect": "Aconseguiu una plaça provisional amb criteris escrits."
         },
         {
           "label": "Activar una solució temporal amb la xarxa",
@@ -241,13 +280,24 @@
               1,
               "La xarxa veïnal li ofereix suport temporal."
             ]
-          }
+          },
+          "risk": "Teniu sostre aquesta nit i manteniu els contactes del barri, però depeneu d’un favor que s’acaba aviat.",
+          "effect": "La xarxa us ofereix un sofà temporal, sense garanties per a la setmana vinent."
+        },
+        {
+          "label": "Acceptar un allotjament d’emergència lluny del barri",
+          "cost": 0,
+          "gain": 1,
+          "points": -1,
+          "effect": "Teniu un llit aquesta nit. El suport de transport allibera una fitxa, però us allunyeu de la xarxa de suport i perdeu estabilitat.",
+          "effects": {},
+          "risk": "Teniu un llit aquesta nit. El suport de transport allibera una fitxa, però us allunyeu de la xarxa de suport i perdeu estabilitat."
         }
       ]
     },
     {
       "title": "4. Tenir veu al barri",
-      "story": "El districte obre una consulta sobre equipaments. En aquesta simulació, la votació formal requereix nacionalitat espanyola. Una audiència de tarda i un canal escrit admeten residents.",
+      "story": "La consulta es tanca avui i només podeu fer una intervenció. Votar exigeix la nacionalitat que fixa aquest reglament fictici. L’audiència coincideix amb l’horari de cures i l’última hora de feina. Els canals escrits tampoc donen la mateixa veu.",
       "options": [
         {
           "label": "Participar en la votació formal",
@@ -266,7 +316,9 @@
               -3,
               "El reglament fictici exclou el seu vot per nacionalitat."
             ]
-          }
+          },
+          "risk": "Pagueu el desplaçament per intentar votar. Si el reglament us exclou, haureu perdut el torn d’intervenció.",
+          "effect": "El reglament us permet votar en aquesta consulta fictícia."
         },
         {
           "label": "Prendre la paraula a l’audiència de tarda",
@@ -281,13 +333,34 @@
               -1,
               "La presidència posa en dubte si representa el barri a partir de l’origen que li atribueix."
             ]
-          }
+          },
+          "risk": "Gasteu dues fitxes i reserveu la tarda. Podeu respondre al debat si les cures i el tracte de la mesa us ho permeten.",
+          "effect": "Podeu defensar i matisar la proposta en directe."
         },
         {
           "label": "Presentar una proposta pel canal escrit obert",
           "cost": 0,
           "points": 2,
-          "effects": {}
+          "effects": {},
+          "risk": "Conserveu les fitxes i feu constar la vostra demanda per escrit. La mesa la llegirà després del debat.",
+          "effect": "La proposta queda registrada, però no podeu replicar durant el debat."
+        },
+        {
+          "label": "Cedir la vostra proposta a una entitat veïnal",
+          "cost": 0,
+          "points": 2,
+          "effect": "L’entitat porta la proposta al debat si la incorpora a les seves demandes. Guanyeu accés indirecte i perdeu control sobre el missatge.",
+          "effects": {
+            "joan": [
+              1,
+              "La cooperativa veïnal porta la proposta al debat i en defensa els detalls."
+            ],
+            "erik": [
+              -1,
+              "L’entitat amb qui heu parlat incorpora només una part de la proposta."
+            ]
+          },
+          "risk": "L’entitat porta la proposta al debat si la incorpora a les seves demandes. Guanyeu accés indirecte i perdeu control sobre el missatge."
         }
       ]
     }
