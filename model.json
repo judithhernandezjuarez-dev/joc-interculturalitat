@@ -422,5 +422,281 @@
         "samira"
       ]
     }
+  ],
+  "alternatives": [
+    {
+      "title": "1. Trobar feina · Selecció per torns",
+      "story": "Una empresa ofereix un torn estable. Podeu optar-hi amb un formulari amb el nom visible o disputar-vos una entrevista ràpida al final del dia. L’entitat del barri ofereix dues vies de suport a la mateixa hora.",
+      "options": [
+        {
+          "label": "Registrar la candidatura amb el nom visible",
+          "cost": 1,
+          "points": 3,
+          "risk": "El filtre té accés al nom i a la documentació. Si us descarta, el formulari es tanca avui.",
+          "effect": "La candidatura supera el primer filtre.",
+          "effects": {
+            "amina": [
+              -2,
+              "El filtre associa el nom amb un origen estranger i relega la candidatura."
+            ],
+            "samira": [
+              -3,
+              "El torn exigeix una autorització de treball en vigor."
+            ]
+          }
+        },
+        {
+          "label": "Competir per l’entrevista de darrera hora",
+          "cost": 2,
+          "points": 3,
+          "risk": "Us jugueu una única plaça. L’empresa prioritzarà qui pot aportar una referència immediata.",
+          "effect": "Arribeu al tram final de la selecció.",
+          "effects": {
+            "erik": [
+              2,
+              "L’aval de l’empresa anterior té un pes especial."
+            ],
+            "samira": [
+              -2,
+              "L’empresa només valora parcialment les referències de cures."
+            ]
+          },
+          "competition": {
+            "slots": 1,
+            "rival": 3,
+            "opportunity": "entrevista de darrera hora",
+            "won": "Us donen l’última entrevista.",
+            "lost": "L’última entrevista s’adjudica a una altra candidatura."
+          }
+        },
+        {
+          "label": "Preparar una candidatura conjunta amb l’entitat del barri",
+          "cost": 0,
+          "points": 2,
+          "risk": "Aprofiteu les relacions del barri, però el grup presentarà candidatures la setmana vinent.",
+          "effect": "Entreu al grup de candidatures i perdeu l’oferta d’avui.",
+          "effects": {
+            "joan": [
+              1,
+              "La veïna us presenta a l’equip que recull candidatures."
+            ]
+          }
+        },
+        {
+          "label": "Demanar una revisió del formulari",
+          "cost": 0,
+          "points": 1,
+          "risk": "Deixeu constància del problema i cediu el torn actual de selecció.",
+          "effect": "L’entitat registra una petició de revisió, però avui no hi ha entrevista.",
+          "effects": {}
+        }
+      ],
+      "question": "Com fareu arribar la vostra candidatura?",
+      "concept": "Capital social, racialització i discriminació indirecta"
+    },
+    {
+      "title": "2. Acreditar experiència · La prova de taller",
+      "story": "Un taller qualificat accepta documents homologats o una demostració pràctica. A qui no hi entra avui li ofereixen aportar testimonis o preparar una prova per a la pròxima convocatòria.",
+      "options": [
+        {
+          "label": "Traduir i validar el diploma aquest matí",
+          "cost": 3,
+          "points": 4,
+          "risk": "Gasteu tres fitxes per presentar un expedient formal. La traducció sola no resol un reconeixement pendent.",
+          "effect": "El taller accepta el diploma per a la plaça qualificada.",
+          "effects": {
+            "leila": [
+              -3,
+              "El taller accepta la traducció, però el reconeixement encara és pendent."
+            ]
+          }
+        },
+        {
+          "label": "Fer una demostració en directe",
+          "cost": 1,
+          "points": 3,
+          "risk": "Només s’avalua la tasca d’avui. Les competències dificils de demostrar en deu minuts queden fora.",
+          "effect": "La demostració us dona accés a l’itinerari pràctic.",
+          "effects": {
+            "leila": [
+              1,
+              "El taller valora les solucions que mostreu sense exigir el diploma per a aquest itinerari."
+            ],
+            "samira": [
+              -1,
+              "La prova curta deixa fora part de la vostra experiència en cures."
+            ]
+          }
+        },
+        {
+          "label": "Aportar dos testimonis d’experiència",
+          "cost": 0,
+          "points": 1,
+          "risk": "Les declaracions documenten el que sabeu fer, però el taller no les admet com a certificat.",
+          "effect": "Us reconeixen hores de pràctica per a una futura avaluació.",
+          "effects": {
+            "joan": [
+              1,
+              "La cooperativa confirma tasques que el taller pot registrar."
+            ],
+            "samira": [
+              1,
+              "Dues persones de la xarxa documenten la vostra experiència en cures."
+            ]
+          }
+        },
+        {
+          "label": "Pactar una observació en la propera convocatòria",
+          "cost": 0,
+          "points": 2,
+          "risk": "Obteniu temps per demostrar l’experiència i perdeu la plaça que comença demà.",
+          "effect": "L’oficina fixa una prova més llarga per a la pròxima convocatòria.",
+          "effects": {}
+        }
+      ],
+      "question": "Amb quina evidència voleu demostrar la vostra competència?",
+      "concept": "Capital cultural incorporat i institucionalitzat, i reconeixement de credencials"
+    },
+    {
+      "title": "3. Buscar habitatge · Una habitació a la cooperativa",
+      "story": "Demà al matí s’acaba l’allotjament actual. Una agència ofereix una habitació, una cooperativa permet presentar un aval i dos serveis ofereixen acollida provisional amb condicions diferents.",
+      "options": [
+        {
+          "label": "Competir per l’habitació de l’agència",
+          "cost": 2,
+          "points": 4,
+          "risk": "Només hi ha una habitació. L’agència demana nòmina i entrevistes presencials.",
+          "effect": "L’agència accepta la vostra documentació.",
+          "effects": {
+            "marc": [
+              -3,
+              "L’agent posa un impediment addicional pel vostre color de pell."
+            ],
+            "amina": [
+              -2,
+              "L’agència demana un aval extra per l’origen que us atribueix."
+            ],
+            "joan": [
+              -2,
+              "Els ingressos irregulars us resten prioritat."
+            ],
+            "samira": [
+              -3,
+              "El filtre combina ingressos, documentació i origen percebut."
+            ]
+          },
+          "competition": {
+            "slots": 1,
+            "rival": 3,
+            "opportunity": "habitació",
+            "won": "L’agència us adjudica l’habitació.",
+            "lost": "L’habitació s’adjudica a una altra candidatura."
+          }
+        },
+        {
+          "label": "Presentar un aval veïnal a la cooperativa",
+          "cost": 1,
+          "points": 3,
+          "risk": "La cooperativa admet avals sense nòmina fixa. Demana temps per verificar-los i avui us pot donar només una nit provisional.",
+          "effect": "L’aval us dona una plaça provisional.",
+          "effects": {
+            "joan": [
+              1,
+              "La veïna pot acreditar el vostre vincle amb la cooperativa."
+            ],
+            "erik": [
+              -1,
+              "Disposeu d’una referència empresarial, però la cooperativa prioritza els avals del barri."
+            ]
+          }
+        },
+        {
+          "label": "Compartir una habitació amb una família coneguda",
+          "cost": 0,
+          "points": 2,
+          "risk": "Us quedeu al barri, però haureu d’acordar horaris i compartir l’espai amb la família.",
+          "effect": "Manteniu la xarxa de suport i accepteu una estada compartida de curta durada.",
+          "effects": {}
+        },
+        {
+          "label": "Acceptar una plaça nocturna a prop de la feina",
+          "cost": 0,
+          "points": 0,
+          "risk": "Teniu lloc per dormir i estalvieu transport. Haureu de tornar a buscar allotjament l’endemà.",
+          "effect": "La plaça us permet recuperar una fitxa de transport i queda disponible només aquesta nit.",
+          "effects": {},
+          "gain": 1
+        }
+      ],
+      "question": "Quina seguretat voleu prioritzar aquesta nit?",
+      "concept": "Capital econòmic, capital social i discriminació en l’accés a l’habitatge"
+    },
+    {
+      "title": "4. Tenir veu al barri · El pressupost de proximitat",
+      "story": "La junta reparteix una partida de pressupost en una sola sessió. Podeu defensar una proposta a la mesa, votar si el reglament fictici us ho permet, signar una esmena conjunta o gravar un testimoni.",
+      "options": [
+        {
+          "label": "Emetre un vot formal en la junta",
+          "cost": 1,
+          "points": 3,
+          "risk": "El reglament fictici demana nacionalitat espanyola. El vot incideix en el repartiment final.",
+          "effect": "El vostre vot entra al recompte.",
+          "effects": {
+            "erik": [
+              -3,
+              "El reglament fictici exclou el vostre vot per nacionalitat."
+            ],
+            "leila": [
+              -3,
+              "El reglament fictici exclou el vostre vot per nacionalitat."
+            ],
+            "samira": [
+              -3,
+              "El reglament fictici exclou el vostre vot per nacionalitat."
+            ]
+          }
+        },
+        {
+          "label": "Defensar una proposta davant la mesa",
+          "cost": 2,
+          "points": 4,
+          "risk": "Podeu respondre preguntes. La sessió coincideix amb les cures i exigeix presència fins al final.",
+          "effect": "Podeu respondre i defensar la proposta davant la mesa.",
+          "effects": {
+            "samira": [
+              -3,
+              "L’horari de cures i el cost del suport us limiten. Quan interveniu, la mesa desautoritza la vostra experiència."
+            ],
+            "amina": [
+              -1,
+              "La mesa qüestiona si aporteu una perspectiva del barri."
+            ]
+          }
+        },
+        {
+          "label": "Signar una esmena amb altres residents",
+          "cost": 0,
+          "points": 3,
+          "risk": "La demanda té força conjunta, però heu de negociar i cedir part del redactat.",
+          "effect": "La mesa debat una esmena que recull una part de la vostra demanda.",
+          "effects": {
+            "joan": [
+              1,
+              "La xarxa veïnal mobilitza signatures i defensa l’esmena."
+            ]
+          }
+        },
+        {
+          "label": "Gravar un testimoni que es pugui consultar",
+          "cost": 0,
+          "points": 2,
+          "risk": "Conserveu les vostres paraules. El testimoni es publica quan la junta ja ha votat.",
+          "effect": "El testimoni queda a l’arxiu públic i pot servir per revisar la decisió.",
+          "effects": {}
+        }
+      ],
+      "question": "Quina capacitat de decisió o d’intervenció voleu conservar?",
+      "concept": "Representació, nacionalitat i interseccionalitat"
+    }
   ]
 }

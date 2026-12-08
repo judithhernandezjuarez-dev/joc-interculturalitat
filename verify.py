@@ -10,7 +10,7 @@ def api(action, session=None, **extra):
         raise
 for path in ('/','/docent','/health','/model.json'):
     with urllib.request.urlopen(url+path,timeout=70) as res: assert res.status==200
-host=api('create')
+host=api('create',variant=0)
 with cf.ThreadPoolExecutor(max_workers=16) as pool:
     players=list(pool.map(lambda _:api('join',code=host['code']),range(35)))
     assert len({p['token'] for p in players})==35
@@ -41,7 +41,7 @@ with cf.ThreadPoolExecutor(max_workers=16) as pool:
     assert all(r['bonus']==(2 if r['key'] in ('joan','samira') else 0) for r in final['rows'])
     reset=api('reset',host)
     assert reset['stage']==0 and reset['total']==0 and reset['n']==35 and reset['votes']==[0,0,0]
-host=api('create')
+host=api('create',variant=0)
 players=[api('join',code=host['code']) for _ in range(7)]
 joan=next(p for p in players if api('state',p)['me']['profile']['key']=='joan')
 api('next',host,stage=0)
@@ -60,7 +60,7 @@ assert api('choose',joan,stage=4,option=0)['me']['cash']==0
 print('OK · tercera ronda: sortida amb zero fitxes, costos respectats i efecte a la ronda 4')
 print('OK · 35 clients concurrents, límit 35, control docent, 140 decisions, duplicats rebutjats, vot 25/10/0, resultat, bonificacions i reinici')
 
-demo=api('demo')
+demo=api('demo',variant=0)
 view=api('state',demo)
 assert view['demo'] and view['stage']==1 and len(view['comparison'])==7
 assert view['me']['profile']['key']=='amina'
@@ -74,7 +74,7 @@ for stage,option in enumerate((0,2,0,2),1):
         assert len(got)==1
 assert 'error' not in api('vote',demo,option=0)
 assert api('demo-next',demo,stage=5)['stage']==6
-host=api('create')
+host=api('create',variant=0)
 player=api('join',code=host['code'])
 api('next',host,stage=0)
 api('choose',player,stage=1,option=1)
@@ -83,3 +83,19 @@ view=api('state',player)
 assert view['n']==1 and len(view['comparison'])==1
 assert 'candidatura simulada externa' in view['me']['history']['1']['why']
 print('OK · demo amb set personatges, adjudicació limitada, rival extern i vot final')
+
+alt=api('demo',variant=15)
+view=api('state',alt)
+assert view['variant']==15
+for stage,option in enumerate((0,2,0,2),1):
+    assert 'error' not in api('choose',alt,stage=stage,option=option)
+    view=api('demo-next',alt,stage=stage)
+    assert view['stage']==stage+1
+assert view['me']['history']['2']['points']==1
+assert view['me']['history']['4']['points']==3
+assert 'error' not in api('vote',alt,option=1)
+assert api('demo-next',alt,stage=5)['stage']==6
+one=api('create')
+two=api('create')
+assert api('state',one)['variant']!=api('state',two)['variant']
+print('OK · escenaris alternatius a les quatre rondes amb puntuació pròpia')

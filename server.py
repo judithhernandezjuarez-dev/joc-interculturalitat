@@ -9,11 +9,23 @@ ROOMS={}
 LOCK=threading.Lock()
 STAGES=['entrada','r1','r2','r3','r4','vot','final']
 LIMIT=35
+NEXT_VARIANT=random.randrange(16)
+
+def take_variant(requested=None):
+    global NEXT_VARIANT
+    if type(requested)==int and 0<=requested<16:
+        return requested
+    variant=NEXT_VARIANT
+    NEXT_VARIANT=(NEXT_VARIANT+7)%16
+    return variant
+
+def rounds_for(variant):
+    return [MODEL['alternatives' if variant & (1<<i) else 'rounds'][i] for i in range(4)]
 
 def resolve_competition(room, stage):
     if not 1<=stage<=4:
         return
-    for option, choice in enumerate(MODEL['rounds'][stage-1]['options']):
+    for option, choice in enumerate(room['rounds'][stage-1]['options']):
         rules=choice.get('competition')
         if not rules:
             continue
@@ -58,7 +70,7 @@ def advance_demo(room, code, token, stage):
             act({'action':'vote','code':code,'token':bot,'option':p['id']%3})
         else:
             option=demo_choices[p['profile']['key']][stage-1]
-            options=MODEL['rounds'][stage-1]['options']
+            options=room['rounds'][stage-1]['options']
             if p['cash']<options[option]['cost']:
                 option=2
             act({'action':'choose','code':code,'token':bot,'stage':stage,'option':option})
@@ -78,7 +90,9 @@ def act(data):
             code=''.join(secrets.choice('ABCDEFGHJKLMNPQRSTUVWXYZ23456789') for _ in range(6))
             if code not in ROOMS: break
         host=secrets.token_urlsafe(24)
-        ROOMS[code]={'host':host,'seen':now,'stage':0,'players':{},'deck':[]}
+        variant=take_variant(data.get('variant'))
+        ROOMS[code]={'host':host,'seen':now,'stage':0,'players':{},'deck':[],
+                     'variant':variant,'rounds':rounds_for(variant)}
         if action=='demo':
             room=ROOMS[code]
             room['deck']=[p for p in MODEL['profiles'] if p['key']!='amina']
@@ -118,13 +132,14 @@ def act(data):
             profiles.extend(random.sample(MODEL['profiles'],len(MODEL['profiles'])))
         for p, profile in zip(players.values(),profiles):
             p.update(profile=profile,cash=profile['cash'],score=0,history={},vote=None)
-        room.update(stage=0,deck=[])
+        variant=room['variant']^15
+        room.update(stage=0,deck=[],variant=variant,rounds=rounds_for(variant))
     elif action=='choose' and player:
         option=data.get('option')
-        if not (1<=stage<=4 and data.get('stage')==stage and type(option)==int and 0<=option<len(MODEL['rounds'][stage-1]['options'])):
+        if not (1<=stage<=4 and data.get('stage')==stage and type(option)==int and 0<=option<len(room['rounds'][stage-1]['options'])):
             raise ValueError('La ronda ha canviat.')
         if stage in player['history']: raise ValueError('La decisió ja està registrada.')
-        choice=MODEL['rounds'][stage-1]['options'][option]
+        choice=room['rounds'][stage-1]['options'][option]
         if player['cash']<choice['cost']: raise ValueError('No teniu prou fitxes.')
         effect=choice['effects'].get(player['profile']['key'],[0,choice['effect']])
         points=choice['points']+effect[0]
@@ -152,14 +167,14 @@ def act(data):
     for row in rows:
         profile=next(p for p in MODEL['profiles'] if p['key']==row['key'])
         history={i:v for i,v in row['history'].items() if i<stage}
-        choices=[MODEL['rounds'][i-1]['options'][v['option']] for i,v in history.items()]
+        choices=[room['rounds'][i-1]['options'][v['option']] for i,v in history.items()]
         spent=sum(o['cost']-o.get('gain',0) for o in choices)
         closed_rows.append({
             'id':row['id'],'key':row['key'],'name':row['name'],'initial':profile['cash'],
             'cash':profile['cash']-spent,'score':sum(v['points'] for v in history.values()),
             'bonus':row['bonus'],'history':history
         })
-    return copy.deepcopy({'demo':bool(room.get('demo')),'comparison':closed_rows,'stage':stage,'n':len(players),'votes':counts if host or stage==6 else None,
+    return copy.deepcopy({'variant':room['variant'],'demo':bool(room.get('demo')),'comparison':closed_rows,'stage':stage,'n':len(players),'votes':counts if host or stage==6 else None,
                           'winner':winner if stage==6 else None,
                           'done':sum(stage in p['history'] for p in players.values()) if stage<=4
                                  else sum(p['vote'] is not None for p in players.values()),
