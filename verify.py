@@ -19,15 +19,21 @@ with cf.ThreadPoolExecutor(max_workers=16) as pool:
     for stage in range(1,5):
         h=api('next',host,stage=stage-1)
         assert h['stage']==stage and h['done']==0
+        assert len(h['comparison'])==35
         rs=list(pool.map(lambda p:api('choose',p,stage=stage,option=0 if stage==1 else 2),players))
         assert all(str(stage) in r['me']['history'] for r in rs)
         assert api('state',host)['done']==35
+        view=api('state',players[0])
+        assert view['rows'] is None and len(view['comparison'])==35
+        assert all(str(stage) not in row['history'] for row in view['comparison'])
+        assert not any('token' in row for row in view['comparison'])
         assert 'error' in api('choose',players[0],stage=stage,option=2)
     assert api('next',host,stage=4)['stage']==5
     results=list(pool.map(lambda item:api('vote',item[1],option=int(item[0]>24)),enumerate(players)))
     assert all(r['me']['vote'] is not None for r in results)
     assert api('state',host)['votes']==[25,10,0]
     final=api('next',host,stage=5)
+    assert len(api('state',players[0])['comparison'][0]['history'])==4
     assert final['winner']==0 and final['stage']==6 and final['n']==35
     for key,points in [('amina',1),('marta',3)]:
         assert all(r['history']['1']['points']==points for r in final['rows'] if r['key']==key)

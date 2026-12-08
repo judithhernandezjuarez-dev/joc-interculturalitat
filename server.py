@@ -82,7 +82,17 @@ def act(data):
                   p['profile']['key'] in MODEL['policies'][winner]['targets'])*2
         rows.append({'id':p['id'],'key':p['profile']['key'],'name':p['profile']['name'],
                      'score':p['score'],'bonus':bonus,'cash':p['cash'],'history':p['history']})
-    return copy.deepcopy({'stage':stage,'n':len(players),'votes':counts if host or stage==6 else None,
+    closed_rows=[]
+    for row in rows:
+        profile=next(p for p in MODEL['profiles'] if p['key']==row['key'])
+        history={i:v for i,v in row['history'].items() if i<stage}
+        spent=sum(MODEL['rounds'][i-1]['options'][v['option']]['cost'] for i,v in history.items())
+        closed_rows.append({
+            'id':row['id'],'key':row['key'],'name':row['name'],'initial':profile['cash'],
+            'cash':profile['cash']-spent,'score':sum(v['points'] for v in history.values()),
+            'bonus':row['bonus'],'history':history
+        })
+    return copy.deepcopy({'comparison':closed_rows,'stage':stage,'n':len(players),'votes':counts if host or stage==6 else None,
                           'winner':winner if stage==6 else None,
                           'done':sum(stage in p['history'] for p in players.values()) if stage<=4
                                  else sum(p['vote'] is not None for p in players.values()),
@@ -134,5 +144,8 @@ class Handler(BaseHTTPRequestHandler):
         if self.command!='POST':
             super().log_message(fmt,*args)
 
+class GameServer(ThreadingHTTPServer):
+    request_queue_size=64
+
 if __name__=='__main__':
-    ThreadingHTTPServer(('0.0.0.0',int(os.getenv('PORT','8000'))),Handler).serve_forever()
+    GameServer(('0.0.0.0',int(os.getenv('PORT','8000'))),Handler).serve_forever()

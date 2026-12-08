@@ -5,49 +5,105 @@
       "name": "Marta Soler",
       "cash": 5,
       "bio": "Nascuda a Vic, nacionalitat espanyola. Tècnica comptable, títol local i una antiga companya al sector. Pot acreditar una nòmina estable.",
-      "card": "El seu nom es llegeix com a local en el filtre de candidatures."
+      "card": "El seu nom es llegeix com a local en el filtre de candidatures.",
+      "advantages": [
+        "Té marge per triar opcions que costen fitxes (capital econòmic).",
+        "Una antiga companya la pot presentar al sector (capital social).",
+        "El títol local és reconegut (capital cultural).",
+        "El filtre llegeix el seu nom com a local i el tracta com a familiar (reconeixement)."
+      ],
+      "barriers": [
+        "El joc li aplica els criteris generals de selecció, habitatge i consulta."
+      ]
     },
     {
       "key": "amina",
       "name": "Amina Benali",
       "cash": 5,
       "bio": "Nascuda a Vic, nacionalitat espanyola. Té el mateix títol local, experiència, contactes i nòmina que la Marta. És una dona racialitzada.",
-      "card": "La persona que selecciona atribueix un origen estranger al seu nom. La seva nacionalitat i el seu lloc de naixement són els mateixos que els de la Marta."
+      "card": "La persona que selecciona atribueix un origen estranger al seu nom. La seva nacionalitat i el seu lloc de naixement són els mateixos que els de la Marta.",
+      "advantages": [
+        "Té el mateix marge econòmic que la Marta (capital econòmic).",
+        "Té contactes equivalents als de la Marta (capital social).",
+        "El mateix títol local és reconegut (capital cultural)."
+      ],
+      "barriers": [
+        "El filtre del currículum atribueix un origen al seu nom. A la visita li poden exigir un aval addicional (racialització)."
+      ]
     },
     {
       "key": "leila",
       "name": "Leila Haddad",
       "cash": 7,
       "bio": "Arquitecta formada al Marroc, amb estalvis, xarxa professional internacional i autorització de residència i treball. El reconeixement del títol és pendent.",
-      "card": "Disposa de marge econòmic per esperar. En el circuit local, el títol requereix reconeixement per a una feina regulada."
+      "card": "Disposa de marge econòmic per esperar. En el circuit local, el títol requereix reconeixement per a una feina regulada.",
+      "advantages": [
+        "Té estalvis per esperar o provar un altre itinerari (capital econòmic).",
+        "Té contactes professionals internacionals (capital social).",
+        "Pot acreditar el que sap fer amb un portafolis (capital cultural)."
+      ],
+      "barriers": [
+        "El reconeixement pendent del seu títol li tanca la plaça regulada. La regla de la consulta limita el seu vot (nacionalitat)."
+      ]
     },
     {
       "key": "erik",
       "name": "Erik Lind",
       "cash": 8,
       "bio": "Enginyer suec de 67 anys que s’ha instal·lat a Catalunya. Té estalvis, una empresa que l’avala i contactes que li obren portes.",
-      "card": "El suport empresarial li estalvia gestions. La seva mobilitat migratòria es llegeix com a experiència internacional."
+      "card": "El suport empresarial li estalvia gestions. La seva mobilitat migratòria es llegeix com a experiència internacional.",
+      "advantages": [
+        "Té el pressupost més alt del joc (capital econòmic).",
+        "Una empresa l’avala i li obre portes (capital social).",
+        "La seva experiència internacional rep prestigi (capital simbòlic)."
+      ],
+      "barriers": [
+        "La regla fictícia de la consulta li impedeix votar per nacionalitat, tot i tenir diners i aval professional."
+      ]
     },
     {
       "key": "joan",
       "name": "Joan Puig",
       "cash": 3,
       "bio": "Nascut a Manresa, nacionalitat espanyola. Té experiència a magatzems, ingressos irregulars i una veïna que li pot presentar una cooperativa.",
-      "card": "La xarxa veïnal és un recurs. La falta de nòmina estable limita el lloguer."
+      "card": "La xarxa veïnal és un recurs. La falta de nòmina estable limita el lloguer.",
+      "advantages": [
+        "Una veïna li facilita una alternativa d’habitatge (capital social).",
+        "La prova pràctica valora l’experiència de magatzem (capital cultural)."
+      ],
+      "barriers": [
+        "Els ingressos irregulars dificulten acreditar una nòmina estable al lloguer (classe)."
+      ]
     },
     {
       "key": "samira",
       "name": "Samira Diallo",
       "cash": 3,
       "bio": "Dona de 65 anys que va migrar del Senegal. Té experiència en cures, una xarxa veïnal, ingressos irregulars i cap autorització de treball en vigor. Té responsabilitats de cura familiar.",
-      "card": "L’oficina combina un horari rígid amb un tracte racialitzat. Una oferta formal queda fora d’abast mentre falta l’autorització."
+      "card": "L’oficina combina un horari rígid amb un tracte racialitzat. Una oferta formal queda fora d’abast mentre falta l’autorització.",
+      "advantages": [
+        "La xarxa veïnal li ofereix suport temporal (capital social).",
+        "Té experiència en cures (capital cultural)."
+      ],
+      "barriers": [
+        "L’autorització de treball limita l’accés a l’oferta formal (situació administrativa).",
+        "A l’audiència s’entrecreuen horari de cures, cost del suport i tracte racialitzat (interseccionalitat)."
+      ]
     },
     {
       "key": "marc",
       "name": "Marc Okafor",
       "cash": 5,
       "bio": "Nascut a Reus, nacionalitat espanyola. Té experiència administrativa, nòmina i una xarxa de companys. És un home negre.",
-      "card": "En una visita presencial, l’agent immobiliari el tracta de manera diferent pel color de pell."
+      "card": "En una visita presencial, l’agent immobiliari el tracta de manera diferent pel color de pell.",
+      "advantages": [
+        "Pot acreditar ingressos amb una nòmina (capital econòmic).",
+        "Té una xarxa de companys (capital social).",
+        "Té experiència administrativa (capital cultural)."
+      ],
+      "barriers": [
+        "A la visita, l’agent el rebutja pel color de pell tot i tenir nòmina (racisme)."
+      ]
     }
   ],
   "rounds": [
