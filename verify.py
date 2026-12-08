@@ -59,3 +59,27 @@ assert row['cash']==1 and row['history']['3']['option']==3
 assert api('choose',joan,stage=4,option=0)['me']['cash']==0
 print('OK · tercera ronda: sortida amb zero fitxes, costos respectats i efecte a la ronda 4')
 print('OK · 35 clients concurrents, límit 35, control docent, 140 decisions, duplicats rebutjats, vot 25/10/0, resultat, bonificacions i reinici')
+
+demo=api('demo')
+view=api('state',demo)
+assert view['demo'] and view['stage']==1 and len(view['comparison'])==7
+assert view['me']['profile']['key']=='amina'
+assert 'error' in api('demo-next',demo,stage=1)
+for stage,option in enumerate((0,2,0,2),1):
+    assert 'error' not in api('choose',demo,stage=stage,option=option)
+    view=api('demo-next',demo,stage=stage)
+    assert view['stage']==stage+1 and all(str(stage) in r['history'] for r in view['comparison'])
+    if stage in (1,3):
+        got=[r for r in view['comparison'] if r['history'][str(stage)].get('competition')=='Adjudicada']
+        assert len(got)==1
+assert 'error' not in api('vote',demo,option=0)
+assert api('demo-next',demo,stage=5)['stage']==6
+host=api('create')
+player=api('join',code=host['code'])
+api('next',host,stage=0)
+api('choose',player,stage=1,option=1)
+api('next',host,stage=1)
+view=api('state',player)
+assert view['n']==1 and len(view['comparison'])==1
+assert 'candidatura simulada externa' in view['me']['history']['1']['why']
+print('OK · demo amb set personatges, adjudicació limitada, rival extern i vot final')

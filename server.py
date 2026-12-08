@@ -10,19 +10,82 @@ LOCK=threading.Lock()
 STAGES=['entrada','r1','r2','r3','r4','vot','final']
 LIMIT=35
 
+def resolve_competition(room, stage):
+    if not 1<=stage<=4:
+        return
+    for option, choice in enumerate(MODEL['rounds'][stage-1]['options']):
+        rules=choice.get('competition')
+        if not rules:
+            continue
+        entrants=[(p, p['history'][stage]) for p in room['players'].values()
+                  if stage in p['history'] and p['history'][stage]['option']==option]
+        if not entrants:
+            continue
+        ranked=entrants.copy()
+        simulated=len(entrants)<2
+        if simulated:
+            ranked.append((None, {'points':rules['rival']}))
+        random.shuffle(ranked)
+        ranked.sort(key=lambda pair: pair[1]['points'],reverse=True)
+        for rank, (player, result) in enumerate(ranked):
+            if player is None:
+                continue
+            won=rank<rules['slots']
+            if not won:
+                penalty=min(2,max(0,result['points']))
+                player['score']-=penalty
+                result['points']-=penalty
+            result['why']+=' '+(rules['won'] if won else rules['lost'])
+            if simulated:
+                result['why']+=' Hi ha participat una candidatura simulada externa, sense equip.'
+            result['competition']='Adjudicada' if won else 'No adjudicada'
+
+
+def advance_demo(room, code, token, stage):
+    player=room['players'][token]
+    if stage<=4 and stage not in player['history']:
+        raise ValueError('Trieu una opció abans de tancar la ronda.')
+    if stage==5 and player['vote'] is None:
+        raise ValueError('Voteu abans de veure els resultats.')
+    demo_choices={
+        'marta':[0,2,0,2],'amina':[0,2,0,2],'leila':[1,1,0,3],
+        'erik':[1,0,0,3],'joan':[2,1,2,3],'samira':[3,2,2,2],'marc':[1,2,0,1]
+    }
+    for bot, p in room['players'].items():
+        if bot==token:
+            continue
+        if stage==5:
+            act({'action':'vote','code':code,'token':bot,'option':p['id']%3})
+        else:
+            option=demo_choices[p['profile']['key']][stage-1]
+            options=MODEL['rounds'][stage-1]['options']
+            if p['cash']<options[option]['cost']:
+                option=2
+            act({'action':'choose','code':code,'token':bot,'stage':stage,'option':option})
+    act({'action':'next','code':code,'token':room['host'],'stage':stage})
+    return act({'action':'state','code':code,'token':token})
+
+
 def act(data):
     now=time.time()
     for code, room in list(ROOMS.items()):
         if now-room['seen']>6*3600:
             del ROOMS[code]
     action=data.get('action')
-    if action=='create':
+    if action in ('create','demo'):
         if len(ROOMS)>=128: raise ValueError('Servidor ocupat. Torneu-ho a provar més tard.')
         while True:
             code=''.join(secrets.choice('ABCDEFGHJKLMNPQRSTUVWXYZ23456789') for _ in range(6))
             if code not in ROOMS: break
         host=secrets.token_urlsafe(24)
         ROOMS[code]={'host':host,'seen':now,'stage':0,'players':{},'deck':[]}
+        if action=='demo':
+            room=ROOMS[code]
+            room['deck']=[p for p in MODEL['profiles'] if p['key']!='amina']
+            room['deck'].extend(p for p in MODEL['profiles'] if p['key']=='amina')
+            sessions=[act({'action':'join','code':code}) for _ in MODEL['profiles']]
+            room.update(stage=1,demo=sessions[0]['token'])
+            return sessions[0]
         return {'code':code,'token':host}
     code=data.get('code','')
     room=ROOMS.get(code)
@@ -44,7 +107,10 @@ def act(data):
     player=players.get(token)
     if not (host or player): raise ValueError('La sessió ha caducat. Torneu a entrar.')
     room['seen']=now
+    if action=='demo-next' and room.get('demo')==token and 1<=stage<=5 and data.get('stage')==stage:
+        return advance_demo(room,code,token,stage)
     if action=='next' and host and stage<6 and data.get('stage')==stage:
+        resolve_competition(room,stage)
         room['stage']+=1
     elif action=='reset' and host and stage==6:
         profiles=[]
@@ -93,7 +159,7 @@ def act(data):
             'cash':profile['cash']-spent,'score':sum(v['points'] for v in history.values()),
             'bonus':row['bonus'],'history':history
         })
-    return copy.deepcopy({'comparison':closed_rows,'stage':stage,'n':len(players),'votes':counts if host or stage==6 else None,
+    return copy.deepcopy({'demo':bool(room.get('demo')),'comparison':closed_rows,'stage':stage,'n':len(players),'votes':counts if host or stage==6 else None,
                           'winner':winner if stage==6 else None,
                           'done':sum(stage in p['history'] for p in players.values()) if stage<=4
                                  else sum(p['vote'] is not None for p in players.values()),
@@ -113,7 +179,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         path=self.path.split('?')[0]
-        assets={'/':'game.html','/docent':'game.html','/model.json':'model.json'}
+        assets={'/':'game.html','/docent':'game.html','/demo':'game.html','/model.json':'model.json'}
         if path=='/health':
             self.send(200,b'OK','text/plain')
         elif path in assets:

@@ -109,7 +109,7 @@
   "rounds": [
     {
       "title": "1. Trobar feina",
-      "story": "Teniu fins avui al migdia per buscar ingressos. La selecció, la trobada amb el contacte i l’orientació coincideixen amb un torn remunerat. Només podeu fer una cosa. Si prioritzeu el torn, l’oferta d’administració es tanca avui.",
+      "story": "Una empresa obre un procés general i reserva una entrevista per la via de recomanacions. Podeu presentar-vos a l’empresa, competir per l’entrevista reservada, enviar una mostra anònima de feina o triar un torn puntual. Les quatre cites coincideixen.",
       "options": [
         {
           "label": "Enviar el currículum directament",
@@ -129,7 +129,7 @@
           "effect": "Entreu al filtre de currículums."
         },
         {
-          "label": "Demanar una presentació a un contacte",
+          "label": "Competir per l’entrevista reservada a recomanacions",
           "cost": 2,
           "points": 3,
           "effects": {
@@ -142,16 +142,23 @@
               "La recomanació permet parlar amb l’empresa, però l’oferta formal requereix autorització."
             ]
           },
-          "risk": "La presentació us posa en contacte amb l’empresa, però costa dues fitxes i perdeu el torn.",
-          "effect": "Aconseguiu una presentació a l’empresa."
+          "risk": "Gasteu dues fitxes. L’empresa prioritzarà les recomanacions que considera més fortes (capital social i simbòlic). Si hi ha empat, farà un sorteig.",
+          "effect": "La recomanació compleix el criteri general de l’empresa.",
+          "competition": {
+            "slots": 1,
+            "rival": 3,
+            "opportunity": "entrevista reservada",
+            "won": "L’empresa us concedeix l’entrevista reservada.",
+            "lost": "L’entrevista reservada s’adjudica a una altra candidatura."
+          }
         },
         {
-          "label": "Assistir a una sessió oberta d’orientació",
+          "label": "Enviar una mostra anònima de feina",
           "cost": 0,
           "points": 1,
           "effects": {},
-          "risk": "Conserveu les fitxes i obteniu orientació. La candidatura d’avui us passa per davant.",
-          "effect": "Sortiu amb orientació, però sense entrevista per a aquesta oferta."
+          "risk": "La mostra s’avalua sense nom. Aquesta via només obre una llista de reserva i avui no dóna accés a entrevista.",
+          "effect": "La mostra entra a la llista de reserva. No hi ha entrevista immediata."
         },
         {
           "label": "Acceptar el torn puntual i deixar passar l’oferta",
@@ -167,7 +174,9 @@
           },
           "risk": "Guanyeu una fitxa en una tasca remunerada de l’entitat del barri que no forma part de la selecció. L’oferta d’administració tanca abans que acabeu."
         }
-      ]
+      ],
+      "question": "Quina via fareu servir per entrar al procés de selecció?",
+      "concept": "Capital social, racialització i discriminació indirecta"
     },
     {
       "title": "2. Acreditar experiència",
@@ -212,30 +221,37 @@
           "effect": "La prova us acredita per a l’itinerari alternatiu."
         },
         {
-          "label": "Reservar les fitxes i usar assessorament obert",
+          "label": "Documentar l’experiència amb un portafolis",
           "cost": 0,
           "points": 1,
-          "effects": {},
-          "risk": "Conserveu el pressupost per a l’habitatge i obteniu assessorament. Les places d’avui es tanquen.",
-          "effect": "Us endueu una orientació per a la pròxima convocatòria."
+          "effects": {
+            "leila": [
+              1,
+              "El portafolis acredita l’experiència i dona accés a una borsa de projectes no regulats."
+            ]
+          },
+          "risk": "Presenteu mostres de feina en lloc del diploma. Poden constar a l’expedient, però el portafolis no habilita per a la plaça regulada.",
+          "effect": "L’oficina registra el portafolis; la plaça regulada continua exigint acreditació formal."
         },
         {
-          "label": "Acceptar una activitat no qualificada amb suport de transport",
+          "label": "Impugnar per escrit el criteri d’acreditació",
           "cost": 0,
-          "gain": 1,
-          "points": 0,
-          "effect": "El suport de transport allibera una fitxa per a l’habitatge. Perdeu la convocatòria i no s’avalua la vostra experiència.",
+          "gain": 0,
+          "points": 1,
+          "effect": "L’oficina registra la reclamació. Podeu participar en la revisió futura, però perdeu la convocatòria actual.",
           "effects": {},
-          "risk": "El suport de transport allibera una fitxa per a l’habitatge. Perdeu la convocatòria i no s’avalua la vostra experiència."
+          "risk": "Demaneu una revisió dels criteris de prova. La resposta arribarà després del tancament de la plaça."
         }
-      ]
+      ],
+      "question": "Quina prova voleu que l’oficina accepti com a evidència?",
+      "concept": "Capital cultural incorporat i institucionalitzat, i reconeixement de credencials"
     },
     {
       "title": "3. Buscar habitatge",
       "story": "Aquesta nit heu de deixar l’habitació. Podeu arriscar-vos amb una visita, fer cua a la borsa, demanar un sofà o marxar a un allotjament d’emergència lluny del barri. Només podeu activar una via abans que es tanquin.",
       "options": [
         {
-          "label": "Assistir a la visita del lloguer privat",
+          "label": "Competir per l’únic pis de lloguer",
           "cost": 2,
           "points": 4,
           "effects": {
@@ -256,8 +272,15 @@
               "L’agència aplica un filtre acumulat d’ingressos, documentació i origen percebut."
             ]
           },
-          "risk": "Pagueu el desplaçament i les gestions. Si us rebutgen, perdreu les fitxes i l’oportunitat d’entrar avui a la borsa.",
-          "effect": "La visita us permet accedir al lloguer en aquesta simulació."
+          "risk": "Pagueu dues fitxes i competiu per un únic pis. L’agència prioritza les candidatures que considera més solvents. En cas d’empat, sorteja el pis.",
+          "effect": "La vostra nòmina és admesa i l’agència considera completa la candidatura.",
+          "competition": {
+            "slots": 1,
+            "rival": 3,
+            "opportunity": "pis de lloguer",
+            "won": "L’agència us adjudica el pis de lloguer.",
+            "lost": "L’agència adjudica el pis a una altra candidatura."
+          }
         },
         {
           "label": "Sol·licitar plaça en una borsa amb criteris escrits",
@@ -293,7 +316,9 @@
           "effects": {},
           "risk": "Teniu un llit aquesta nit. El suport de transport allibera una fitxa, però us allunyeu de la xarxa de suport i perdeu estabilitat."
         }
-      ]
+      ],
+      "question": "Quina via d’habitatge activeu abans que tanquin?",
+      "concept": "Capital econòmic, capital social i discriminació en l’accés a l’habitatge"
     },
     {
       "title": "4. Tenir veu al barri",
@@ -338,12 +363,12 @@
           "effect": "Podeu defensar i matisar la proposta en directe."
         },
         {
-          "label": "Presentar una proposta pel canal escrit obert",
+          "label": "Registrar una esmena amb el vostre nom",
           "cost": 0,
           "points": 2,
           "effects": {},
-          "risk": "Conserveu les fitxes i feu constar la vostra demanda per escrit. La mesa la llegirà després del debat.",
-          "effect": "La proposta queda registrada, però no podeu replicar durant el debat."
+          "risk": "La proposta apareixerà a l’acta amb la vostra autoria. Podeu fixar-ne el redactat, però no la podreu defensar en directe.",
+          "effect": "L’esmena queda registrada amb la vostra autoria. La mesa la llegirà sense que hi pugueu replicar."
         },
         {
           "label": "Cedir la vostra proposta a una entitat veïnal",
@@ -362,7 +387,9 @@
           },
           "risk": "L’entitat porta la proposta al debat si la incorpora a les seves demandes. Guanyeu accés indirecte i perdeu control sobre el missatge."
         }
-      ]
+      ],
+      "question": "Qui podrà parlar en nom vostre i amb quin poder de decisió?",
+      "concept": "Representació, nacionalitat i interseccionalitat"
     }
   ],
   "policies": [
