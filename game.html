@@ -16,7 +16,7 @@ async function request(action,extra={}) {
  const res=await fetch('/api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...credentials,action,...extra})});
  const data=await res.json(); if(!res.ok) throw Error(data.error); return data;
 }
-async function command(action,extra={}) {
+async function gameAction(action,extra={}) {
  if(busy)return; busy=true;
  try{
   msg.textContent='';
@@ -27,12 +27,12 @@ async function command(action,extra={}) {
  }catch(e){msg.textContent=e.message;}finally{busy=false;}
 }
 function exitRoom(){sessionStorage.removeItem(key);credentials=null;state=null;latest='';msg.textContent='';render();}
-function join(event){event.preventDefault();command('join',{code:document.getElementById('code').value.trim().toUpperCase()});}
+function join(event){event.preventDefault();gameAction('join',{code:document.getElementById('code').value.trim().toUpperCase()});}
 function card(p){const photo=window.PORTRAITS?.[p.key];return '<article>'+(photo?'<img class="portrait" alt="Retrat fictici de '+p.name+'" src="'+photo+'">':'')+'<h3>'+p.name+'</h3><p>'+p.bio+'</p><p><strong>Carta de personatge.</strong> '+p.card+'</p></article>'}
-function policies(me){return '<div class="choices">'+model.policies.map((p,i)=>btn(p.axis+' · '+p.label,offline?'soloVote('+i+')':"command('vote',{option:"+i+"})",me.vote!==null)).join('')+'</div>'}
+function policies(me){return '<div class="choices">'+model.policies.map((p,i)=>btn(p.axis+' · '+p.label,offline?'soloVote('+i+')':"gameAction('vote',{option:"+i+"})",me.vote!==null)).join('')+'</div>'}
 function round(me){
  const r=model.rounds[state.stage-1], outcome=me.history[state.stage];
- return '<h2>'+r.title+'</h2><p>'+r.story+'</p>'+(outcome?'<p class="stats">'+r.options[outcome.option].label+' · '+outcome.points+' punts</p><p>'+outcome.why+'</p>'+(offline?btn('Continuar','soloNext()'):'<p>La docent obrirà el pas següent.</p>'):'<div class="choices">'+r.options.map((o,i)=>btn(o.label+' · '+o.cost+' fitxes',offline?'soloChoose('+i+')':"command('choose',{stage:"+state.stage+",option:"+i+"})",o.cost>me.cash)).join('')+'</div>');
+ return '<h2>'+r.title+'</h2><p>'+r.story+'</p>'+(outcome?'<p class="stats">'+r.options[outcome.option].label+' · '+outcome.points+' punts</p><p>'+outcome.why+'</p>'+(offline?btn('Continuar','soloNext()'):'<p>La docent obrirà el pas següent.</p>'):'<div class="choices">'+r.options.map((o,i)=>btn(o.label+' · '+o.cost+' fitxes',offline?'soloChoose('+i+')':"gameAction('choose',{stage:"+state.stage+",option:"+i+"})",o.cost>me.cash)).join('')+'</div>');
 }
 function player(){
  const me=state.me, final=state.stage===6, tally=final&&!offline?'<p>'+model.policies.map((p,i)=>p.axis+' '+state.votes[i]).join(' · ')+'</p>':'';
@@ -53,15 +53,15 @@ function teacher(){
  html+='</section><div class="grid">'+s.rows.map(r=>'<article><h3>Equip '+r.id+' · '+r.name+'</h3><p>'+r.cash+' fitxes · '+(r.score+r.bonus)+' punts</p>'+Object.entries(r.history).map(([i,v])=>'<p class="hint">'+model.rounds[i-1].title+' · '+model.rounds[i-1].options[v.option].label+' · '+v.points+' punts</p>').join('')+'</article>').join('')+'</div>';
  return html;
 }
-function advance(){if(state.stage>=1&&state.done<state.n&&!confirm('Queden respostes pendents. Voleu tancar la fase?'))return;command('next',{stage:state.stage});}
-function resetRoom(){if(confirm('Voleu reiniciar les puntuacions i repartir de nou els personatges?'))command('reset');}
+function advance(){if(state.stage>=1&&state.done<state.n&&!confirm('Queden respostes pendents. Voleu tancar la fase?'))return;gameAction('next',{stage:state.stage});}
+function resetRoom(){if(confirm('Voleu reiniciar les puntuacions i repartir de nou els personatges?'))gameAction('reset');}
 async function copyJoin(){try{await navigator.clipboard.writeText(location.origin+'/?c='+credentials.code);msg.textContent='Enllaç copiat.';}catch{msg.textContent='Podeu copiar l’adreça des de l’enllaç d’equips.';}}
 function render(){
  let html;
  if(offline)html=state?player():'<section><h2>Partida individual</h2><p>Rebràs un personatge a l’atzar. Pren quatre decisions amb fitxes limitades i simula l’efecte d’una política.</p>'+btn('Repartir personatge','startSolo()')+'</section>';
  else if(credentials&&state)html=(host?teacher():player())+'<p>'+btn(host?'Sortir del panell':'Sortir de la partida','exitRoom()')+'</p>';
  else if(credentials)html='<section><p>Connectant amb la partida…</p>'+btn('Tornar a l’inici','exitRoom()')+'</section>';
- else if(host)html='<section><h2>Panell docent</h2><p>Creeu una sala i compartiu el codi. Cada equip utilitza un únic dispositiu.</p>'+btn('Crear una partida',"command('create')")+'</section>';
+ else if(host)html='<section><h2>Panell docent</h2><p>Creeu una sala i compartiu el codi. Cada equip utilitza un únic dispositiu.</p>'+btn('Crear una partida',"gameAction('create')")+'</section>';
  else {const code=(new URLSearchParams(location.search).get('c')||'').replace(/[^A-Z0-9]/gi,'').slice(0,6);html='<section><h2>Entrar com a equip</h2><form onsubmit="join(event)"><label for="code">Codi de partida</label><br><input id="code" maxlength="6" minlength="6" autocomplete="off" required value="'+code+'"> <button>Entrar</button></form></section><p><a href="/docent">Panell docent</a></p>';}
  if(html!==latest){app.innerHTML=html;latest=html;}
 }
