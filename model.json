@@ -1,42 +1,270 @@
 {
- "profiles":[
-  {"key":"marta","name":"Marta Soler","cash":5,"bio":"Nascuda a Vic, nacionalitat espanyola. Tècnica comptable, títol local i una antiga companya al sector. Pot acreditar una nòmina estable.","card":"El seu nom es llegeix com a local en el filtre de candidatures."},
-  {"key":"amina","name":"Amina Benali","cash":5,"bio":"Nascuda a Vic, nacionalitat espanyola. Té el mateix títol local, experiència, contactes i nòmina que la Marta. És una dona racialitzada.","card":"La persona que selecciona atribueix un origen estranger al seu nom. La seva nacionalitat i el seu lloc de naixement són els mateixos que els de la Marta."},
-  {"key":"leila","name":"Leila Haddad","cash":7,"bio":"Arquitecta formada al Marroc, amb estalvis, xarxa professional internacional i autorització de residència i treball. El reconeixement del títol és pendent.","card":"Disposa de marge econòmic per esperar. En el circuit local, el títol requereix reconeixement per a una feina regulada."},
-  {"key":"erik","name":"Erik Lind","cash":8,"bio":"Enginyer suec que s’ha instal·lat a Catalunya. Té estalvis, una empresa que l’avala i contactes que li obren portes.","card":"El suport empresarial li estalvia gestions. La seva mobilitat migratòria es llegeix com a experiència internacional."},
-  {"key":"joan","name":"Joan Puig","cash":3,"bio":"Nascut a Manresa, nacionalitat espanyola. Té experiència a magatzems, ingressos irregulars i una veïna que li pot presentar una cooperativa.","card":"La xarxa veïnal és un recurs. La falta de nòmina estable limita el lloguer."},
-  {"key":"samira","name":"Samira Diallo","cash":3,"bio":"Té experiència en cures i una xarxa veïnal, ingressos irregulars i cap autorització de treball en vigor. Té responsabilitats de cura.","card":"L’oficina combina un horari rígid amb un tracte racialitzat. Una oferta formal queda fora d’abast mentre falta l’autorització."},
-  {"key":"marc","name":"Marc Okafor","cash":5,"bio":"Nascut a Reus, nacionalitat espanyola. Té experiència administrativa, nòmina i una xarxa de companys. És un home negre.","card":"En una visita presencial, l’agent immobiliari el tracta de manera diferent pel color de pell."}
- ],
- "rounds":[
-  {"title":"1. Trobar feina","story":"Una empresa cerca personal administratiu. Teniu poc temps i cal decidir com accedir a la primera entrevista.",
-   "options":[
-    {"label":"Enviar el currículum directament","cost":1,"points":3,"effects":{"amina":[-2,"El filtre associa el nom amb un origen estranger i la candidatura queda relegada."],"samira":[-3,"Aquesta oferta requereix una autorització de treball vigent."]}},
-    {"label":"Demanar una presentació a un contacte","cost":2,"points":3,"effects":{"erik":[1,"La recomanació de l’empresa anterior obre una entrevista addicional."],"samira":[-2,"La recomanació permet parlar amb l’empresa, però l’oferta formal requereix autorització."]}},
-    {"label":"Assistir a una sessió oberta d’orientació","cost":0,"points":1,"effects":{}}
-   ]},
-  {"title":"2. Acreditar experiència","story":"Una oficina d’ocupació obre un itinerari qualificat. Una plaça demana acreditar el títol. Hi ha un itinerari alternatiu amb una prova pràctica.",
-   "options":[
-    {"label":"Presentar l’expedient per a la plaça qualificada","cost":3,"points":4,"effects":{"leila":[-3,"La titulació existeix. El reconeixement pendent impedeix accedir a la plaça regulada aquesta ronda."],"joan":[-2,"L’experiència de magatzem compta parcialment i la plaça demana una acreditació diferent."],"samira":[-2,"L’expedient permet orientació, però la plaça formal demana una autorització vigent."]}},
-    {"label":"Fer una prova pràctica en l’itinerari alternatiu","cost":1,"points":2,"effects":{"leila":[1,"La feina de l’itinerari alternatiu admet un portafolis professional."],"joan":[1,"La prova valora l’experiència de magatzem."]}},
-    {"label":"Reservar les fitxes i usar assessorament obert","cost":0,"points":1,"effects":{}}
-   ]},
-  {"title":"3. Buscar habitatge","story":"Un anunci de lloguer privat demana documents i una visita. També podeu provar una borsa amb criteris escrits o una opció temporal.",
-   "options":[
-    {"label":"Assistir a la visita del lloguer privat","cost":2,"points":4,"effects":{"marc":[-3,"L’agent rebutja el Marc pel color de pell, malgrat la nòmina."],"amina":[-2,"L’agent li exigeix un aval addicional basant-se en l’origen que li atribueix."],"joan":[-2,"El filtre de nòmina estable deixa fora els ingressos irregulars."],"samira":[-3,"L’agència aplica un filtre acumulat d’ingressos, documentació i origen percebut."]}},
-    {"label":"Sol·licitar plaça en una borsa amb criteris escrits","cost":1,"points":2,"effects":{}},
-    {"label":"Activar una solució temporal amb la xarxa","cost":0,"points":1,"effects":{"joan":[1,"La veïna li facilita una alternativa temporal."],"samira":[1,"La xarxa veïnal li ofereix suport temporal."]}}
-   ]},
-  {"title":"4. Tenir veu al barri","story":"El districte obre una consulta sobre equipaments. En aquesta simulació, la votació formal requereix nacionalitat espanyola. Una audiència de tarda i un canal escrit admeten residents.",
-   "options":[
-    {"label":"Participar en la votació formal","cost":1,"points":3,"effects":{"erik":[-3,"El reglament fictici exclou el seu vot per nacionalitat."],"leila":[-3,"El reglament fictici exclou el seu vot per nacionalitat."],"samira":[-3,"El reglament fictici exclou el seu vot per nacionalitat."]}},
-    {"label":"Prendre la paraula a l’audiència de tarda","cost":2,"points":4,"effects":{"samira":[-3,"L’horari coincideix amb les cures, el pressupost impedeix pagar suport i l’organització desautoritza la seva intervenció."],"amina":[-1,"La presidència posa en dubte si representa el barri a partir de l’origen que li atribueix."]}},
-    {"label":"Presentar una proposta pel canal escrit obert","cost":0,"points":2,"effects":{}}
-   ]}
- ],
- "policies":[
-  {"label":"Suport a les cures i a les despeses d’accés","axis":"Redistribució","impact":"Afegeix 2 punts a en Joan i la Samira per l’alleujament de costos.","targets":["joan","samira"]},
-  {"label":"Auditar el tracte i revisar l’acreditació","axis":"Reconeixement","impact":"Afegeix 2 punts a l’Amina, en Marc i la Leila pels filtres revisats.","targets":["amina","marc","leila"]},
-  {"label":"Obrir la decisió a les persones residents","axis":"Representació","impact":"Afegeix 2 punts a la Leila, l’Erik i la Samira per l’accés a la decisió.","targets":["leila","erik","samira"]}
- ]
+  "profiles": [
+    {
+      "key": "marta",
+      "name": "Marta Soler",
+      "cash": 5,
+      "bio": "Nascuda a Vic, nacionalitat espanyola. Tècnica comptable, títol local i una antiga companya al sector. Pot acreditar una nòmina estable.",
+      "card": "El seu nom es llegeix com a local en el filtre de candidatures."
+    },
+    {
+      "key": "amina",
+      "name": "Amina Benali",
+      "cash": 5,
+      "bio": "Nascuda a Vic, nacionalitat espanyola. Té el mateix títol local, experiència, contactes i nòmina que la Marta. És una dona racialitzada.",
+      "card": "La persona que selecciona atribueix un origen estranger al seu nom. La seva nacionalitat i el seu lloc de naixement són els mateixos que els de la Marta."
+    },
+    {
+      "key": "leila",
+      "name": "Leila Haddad",
+      "cash": 7,
+      "bio": "Arquitecta formada al Marroc, amb estalvis, xarxa professional internacional i autorització de residència i treball. El reconeixement del títol és pendent.",
+      "card": "Disposa de marge econòmic per esperar. En el circuit local, el títol requereix reconeixement per a una feina regulada."
+    },
+    {
+      "key": "erik",
+      "name": "Erik Lind",
+      "cash": 8,
+      "bio": "Enginyer suec de 67 anys que s’ha instal·lat a Catalunya. Té estalvis, una empresa que l’avala i contactes que li obren portes.",
+      "card": "El suport empresarial li estalvia gestions. La seva mobilitat migratòria es llegeix com a experiència internacional."
+    },
+    {
+      "key": "joan",
+      "name": "Joan Puig",
+      "cash": 3,
+      "bio": "Nascut a Manresa, nacionalitat espanyola. Té experiència a magatzems, ingressos irregulars i una veïna que li pot presentar una cooperativa.",
+      "card": "La xarxa veïnal és un recurs. La falta de nòmina estable limita el lloguer."
+    },
+    {
+      "key": "samira",
+      "name": "Samira Diallo",
+      "cash": 3,
+      "bio": "Dona de 65 anys que va migrar del Senegal. Té experiència en cures, una xarxa veïnal, ingressos irregulars i cap autorització de treball en vigor. Té responsabilitats de cura familiar.",
+      "card": "L’oficina combina un horari rígid amb un tracte racialitzat. Una oferta formal queda fora d’abast mentre falta l’autorització."
+    },
+    {
+      "key": "marc",
+      "name": "Marc Okafor",
+      "cash": 5,
+      "bio": "Nascut a Reus, nacionalitat espanyola. Té experiència administrativa, nòmina i una xarxa de companys. És un home negre.",
+      "card": "En una visita presencial, l’agent immobiliari el tracta de manera diferent pel color de pell."
+    }
+  ],
+  "rounds": [
+    {
+      "title": "1. Trobar feina",
+      "story": "Una empresa cerca personal administratiu. Teniu poc temps i cal decidir com accedir a la primera entrevista.",
+      "options": [
+        {
+          "label": "Enviar el currículum directament",
+          "cost": 1,
+          "points": 3,
+          "effects": {
+            "amina": [
+              -2,
+              "El filtre associa el nom amb un origen estranger i la candidatura queda relegada."
+            ],
+            "samira": [
+              -3,
+              "Aquesta oferta requereix una autorització de treball vigent."
+            ]
+          }
+        },
+        {
+          "label": "Demanar una presentació a un contacte",
+          "cost": 2,
+          "points": 3,
+          "effects": {
+            "erik": [
+              1,
+              "La recomanació de l’empresa anterior obre una entrevista addicional."
+            ],
+            "samira": [
+              -2,
+              "La recomanació permet parlar amb l’empresa, però l’oferta formal requereix autorització."
+            ]
+          }
+        },
+        {
+          "label": "Assistir a una sessió oberta d’orientació",
+          "cost": 0,
+          "points": 1,
+          "effects": {}
+        }
+      ]
+    },
+    {
+      "title": "2. Acreditar experiència",
+      "story": "Una oficina d’ocupació obre un itinerari qualificat. Una plaça demana acreditar el títol. Hi ha un itinerari alternatiu amb una prova pràctica.",
+      "options": [
+        {
+          "label": "Presentar l’expedient per a la plaça qualificada",
+          "cost": 3,
+          "points": 4,
+          "effects": {
+            "leila": [
+              -3,
+              "La titulació existeix. El reconeixement pendent impedeix accedir a la plaça regulada aquesta ronda."
+            ],
+            "joan": [
+              -2,
+              "L’experiència de magatzem compta parcialment i la plaça demana una acreditació diferent."
+            ],
+            "samira": [
+              -2,
+              "L’expedient permet orientació, però la plaça formal demana una autorització vigent."
+            ]
+          }
+        },
+        {
+          "label": "Fer una prova pràctica en l’itinerari alternatiu",
+          "cost": 1,
+          "points": 2,
+          "effects": {
+            "leila": [
+              1,
+              "La feina de l’itinerari alternatiu admet un portafolis professional."
+            ],
+            "joan": [
+              1,
+              "La prova valora l’experiència de magatzem."
+            ]
+          }
+        },
+        {
+          "label": "Reservar les fitxes i usar assessorament obert",
+          "cost": 0,
+          "points": 1,
+          "effects": {}
+        }
+      ]
+    },
+    {
+      "title": "3. Buscar habitatge",
+      "story": "Un anunci de lloguer privat demana documents i una visita. També podeu provar una borsa amb criteris escrits o una opció temporal.",
+      "options": [
+        {
+          "label": "Assistir a la visita del lloguer privat",
+          "cost": 2,
+          "points": 4,
+          "effects": {
+            "marc": [
+              -3,
+              "L’agent rebutja el Marc pel color de pell, malgrat la nòmina."
+            ],
+            "amina": [
+              -2,
+              "L’agent li exigeix un aval addicional basant-se en l’origen que li atribueix."
+            ],
+            "joan": [
+              -2,
+              "El filtre de nòmina estable deixa fora els ingressos irregulars."
+            ],
+            "samira": [
+              -3,
+              "L’agència aplica un filtre acumulat d’ingressos, documentació i origen percebut."
+            ]
+          }
+        },
+        {
+          "label": "Sol·licitar plaça en una borsa amb criteris escrits",
+          "cost": 1,
+          "points": 2,
+          "effects": {}
+        },
+        {
+          "label": "Activar una solució temporal amb la xarxa",
+          "cost": 0,
+          "points": 1,
+          "effects": {
+            "joan": [
+              1,
+              "La veïna li facilita una alternativa temporal."
+            ],
+            "samira": [
+              1,
+              "La xarxa veïnal li ofereix suport temporal."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "4. Tenir veu al barri",
+      "story": "El districte obre una consulta sobre equipaments. En aquesta simulació, la votació formal requereix nacionalitat espanyola. Una audiència de tarda i un canal escrit admeten residents.",
+      "options": [
+        {
+          "label": "Participar en la votació formal",
+          "cost": 1,
+          "points": 3,
+          "effects": {
+            "erik": [
+              -3,
+              "El reglament fictici exclou el seu vot per nacionalitat."
+            ],
+            "leila": [
+              -3,
+              "El reglament fictici exclou el seu vot per nacionalitat."
+            ],
+            "samira": [
+              -3,
+              "El reglament fictici exclou el seu vot per nacionalitat."
+            ]
+          }
+        },
+        {
+          "label": "Prendre la paraula a l’audiència de tarda",
+          "cost": 2,
+          "points": 4,
+          "effects": {
+            "samira": [
+              -3,
+              "L’horari coincideix amb les cures, el pressupost impedeix pagar suport i l’organització desautoritza la seva intervenció."
+            ],
+            "amina": [
+              -1,
+              "La presidència posa en dubte si representa el barri a partir de l’origen que li atribueix."
+            ]
+          }
+        },
+        {
+          "label": "Presentar una proposta pel canal escrit obert",
+          "cost": 0,
+          "points": 2,
+          "effects": {}
+        }
+      ]
+    }
+  ],
+  "policies": [
+    {
+      "label": "Suport a les cures i a les despeses d’accés",
+      "axis": "Redistribució",
+      "impact": "Afegeix 2 punts a en Joan i la Samira per l’alleujament de costos.",
+      "targets": [
+        "joan",
+        "samira"
+      ]
+    },
+    {
+      "label": "Auditar el tracte i revisar l’acreditació",
+      "axis": "Reconeixement",
+      "impact": "Afegeix 2 punts a l’Amina, en Marc i la Leila pels filtres revisats.",
+      "targets": [
+        "amina",
+        "marc",
+        "leila"
+      ]
+    },
+    {
+      "label": "Obrir la decisió a les persones residents",
+      "axis": "Representació",
+      "impact": "Afegeix 2 punts a la Leila, l’Erik i la Samira per l’accés a la decisió.",
+      "targets": [
+        "leila",
+        "erik",
+        "samira"
+      ]
+    }
+  ]
 }
