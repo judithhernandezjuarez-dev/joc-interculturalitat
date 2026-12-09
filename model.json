@@ -376,7 +376,7 @@
     },
     {
       "title": "3. Accés a l’habitatge",
-      "story": "Demà heu de deixar l’habitació. L’agència ofereix un sol pis i demana nòmina. Una cooperativa admet avals veïnals i també podeu buscar un allotjament temporal.",
+      "story": "A final de mes s’acaba el contracte del vostre habitatge. La propietat només us ofereix renovar-lo amb una pujada que no us podeu permetre. Una agència ofereix un sol pis. També podeu presentar un aval a una cooperativa o demanar a unes amistats si us poden acollir.",
       "question": "On buscareu una plaça per dormir?",
       "concept": "Racisme en el lloguer i requisits econòmics",
       "followup": [
@@ -482,18 +482,18 @@
           }
         },
         {
-          "label": "Acceptar allotjament d’emergència una nit",
+          "label": "Quedar-vos uns dies a casa d’unes amistats",
           "cost": 0,
-          "points": 1,
-          "risk": "Tindreu sostre avui. Demà haureu de tornar a buscar habitació.",
-          "effect": "Aconseguiu una plaça d’una nit. No teniu continuïtat.",
+          "points": -1,
+          "risk": "Teniu on dormir ara, però depeneu d’un favor temporal i haureu de tornar a buscar casa.",
+          "effect": "Les amistats us acullen uns dies. Perdeu un punt perquè continuareu sense un lloc estable.",
           "status": "partial",
           "effects": {},
           "blocked": {},
           "partial": {},
           "lens": {
-            "for": "Accés a un recurs de protecció immediata",
-            "against": "Manca de continuïtat en l’allotjament"
+            "for": "Capital social (amistats que us poden acollir)",
+            "against": "Inestabilitat residencial (el favor és temporal)"
           }
         }
       ]
@@ -1040,7 +1040,7 @@
     },
     {
       "title": "3. Accés a l’habitatge",
-      "story": "Acaba una estada compartida. Una immobiliària ofereix una sola habitació i una cooperativa revisa avals veïnals. També hi ha places d’emergència per a una nit.",
+      "story": "A final de mes s’acaba el contracte del vostre habitatge. La propietat només us ofereix renovar-lo amb una pujada que no us podeu permetre. Una immobiliària ofereix una sola habitació. També podeu presentar un aval a una cooperativa o demanar a unes amistats si us poden acollir.",
       "question": "On buscareu una plaça per dormir?",
       "concept": "Racisme en el lloguer i requisits econòmics",
       "followup": [
@@ -1146,18 +1146,18 @@
           }
         },
         {
-          "label": "Acceptar allotjament d’emergència una nit",
+          "label": "Quedar-vos uns dies a casa d’unes amistats",
           "cost": 0,
-          "points": 1,
-          "risk": "Tindreu sostre avui. Demà haureu de tornar a buscar habitació.",
-          "effect": "Aconseguiu una plaça d’una nit. No teniu continuïtat.",
+          "points": -1,
+          "risk": "Teniu on dormir ara, però depeneu d’un favor temporal i haureu de tornar a buscar casa.",
+          "effect": "Les amistats us acullen uns dies. Perdeu un punt perquè continuareu sense un lloc estable.",
           "status": "partial",
           "effects": {},
           "blocked": {},
           "partial": {},
           "lens": {
-            "for": "Accés a un recurs de protecció immediata",
-            "against": "Manca de continuïtat en l’allotjament"
+            "for": "Capital social (amistats que us poden acollir)",
+            "against": "Inestabilitat residencial (el favor és temporal)"
           }
         }
       ]

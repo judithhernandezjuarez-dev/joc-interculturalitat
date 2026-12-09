@@ -81,3 +81,13 @@ assert not api('state',solo)['live']
 response=api('choose',solo,stage=1,option=0)
 assert len(response['live'])==8
 print('OK · cinc àmbits, cinc resultats diferenciats, simulació completa i equips visibles després de triar')
+
+for variant in (0,31):
+    session=api('demo',variant=variant)
+    for stage,index in ((1,0),(2,0),(3,2)):
+        current=api('choose',session,stage=stage,option=index)
+        assert current['me']['history'][str(stage)]['option']==index
+        result=api('demo-next',session,stage=stage)
+    assert result['me']['history']['3']['points']==-1
+    assert 'amistats' in result['me']['history']['3']['why']
+print('OK · acollida per amistats: costa zero fitxes i resta un punt en totes dues versions')
