@@ -14,7 +14,8 @@ with urllib.request.urlopen(url+'/model.json',timeout=40) as res: model=json.loa
 round_count=len(model['rounds'])
 vote_stage=round_count+1
 final_stage=vote_stage+1
-assert round_count==6
+assert round_count==5
+assert all(len(r["options"])==3 and sum(o["cost"]==0 for o in r["options"])>=2 for r in model["rounds"]+model["alternatives"])
 host=api('create',variant=0)
 with cf.ThreadPoolExecutor(max_workers=16) as pool:
     players=list(pool.map(lambda _:api('join',code=host['code']),range(35)))
@@ -47,79 +48,33 @@ with cf.ThreadPoolExecutor(max_workers=16) as pool:
     assert all(r['bonus']==(2 if r['key'] in ('joan','samira') else 0) for r in final['rows'])
     reset=api('reset',host)
     assert reset['stage']==0 and reset['total']==0 and reset['n']==35 and reset['votes']==[0,0,0]
-host=api('create',variant=0)
-players=[api('join',code=host['code']) for _ in range(8)]
-joan=next(p for p in players if api('state',p)['me']['profile']['key']=='joan')
-api('next',host,stage=0)
-assert api('choose',joan,stage=1,option=1)['me']['cash']==1
-api('next',host,stage=1)
-assert api('choose',joan,stage=2,option=1)['me']['cash']==0
-api('next',host,stage=2)
-assert 'error' in api('choose',joan,stage=3,option=0)
-assert 'error' in api('choose',joan,stage=3,option=1)
-housing=api('choose',joan,stage=3,option=3)
-assert housing['me']['cash']==1 and housing['me']['history']['3']['points']==-1
-api('next',host,stage=3)
-row=next(r for r in api('state',joan)['comparison'] if r['key']=='joan')
-assert row['cash']==1 and row['history']['3']['option']==3
-assert api('choose',joan,stage=4,option=0)['me']['cash']==0
-print('OK · tercera ronda: sortida amb zero fitxes, costos respectats i efecte a la ronda 4')
-print('OK · 35 clients concurrents, límit 35, control docent, 210 decisions, duplicats rebutjats, vot 25/10/0, resultat, bonificacions i reinici')
-
-demo=api('demo',variant=0)
-view=api('state',demo)
-assert view['demo'] and view['stage']==1 and len(view['comparison'])==8
-assert view['me']['profile']['key']=='amina'
-assert 'error' in api('demo-next',demo,stage=1) and not view['live']
-chosen=api('choose',demo,stage=1,option=0)
-assert len(chosen['live'])==8 and all(r['result'] for r in chosen['live'])
-for stage,option in enumerate((0,2,0,2,2,2),1):
-    if stage>1: assert 'error' not in api('choose',demo,stage=stage,option=option)
-    view=api('demo-next',demo,stage=stage)
-    assert view['stage']==stage+1 and all(str(stage) in r['history'] for r in view['comparison'])
-    if stage in (1,3):
-        got=[r for r in view['comparison'] if r['history'][str(stage)].get('competition')=='Adjudicada']
-        assert len(got)==1
-a=next(r for r in view['comparison'] if r['key']=='amina')
-assert a['history']['1']['status']=='outside' and 'Racisme' in a['history']['1']['factor']
-assert a['history']['3']['status']=='outside' and a['history']['3']['selected']
-marc=next(r for r in view['comparison'] if r['key']=='marc')
-if marc['history']['3']['option']==0:
-    assert marc['history']['3']['status']=='outside' and 'color de pell' in marc['history']['3']['factor']
-assert 'error' not in api('vote',demo,option=0)
-assert api('demo-next',demo,stage=vote_stage)['stage']==final_stage
-host=api('create',variant=0)
-player=api('join',code=host['code'])
-api('next',host,stage=0)
-api('choose',player,stage=1,option=1)
-api('next',host,stage=1)
-view=api('state',player)
-assert view['n']==1 and len(view['comparison'])==8 and view['simulated_count']==7
-print('OK · demo amb vuit personatges, rivals visibles després de triar i vot final')
-
-alt=api('demo',variant=63)
-view=api('state',alt)
-assert view['variant']==63
-for stage,option in enumerate((0,2,0,2,2,2),1):
-    assert 'error' not in api('choose',alt,stage=stage,option=option)
-    view=api('demo-next',alt,stage=stage)
-    assert view['stage']==stage+1
-assert view['me']['history']['2']['points']==1
-assert view['me']['history']['6']['points']==3
-assert 'error' not in api('vote',alt,option=1)
-assert api('demo-next',alt,stage=vote_stage)['stage']==final_stage
+print('OK · 35 connexions, 175 decisions i vot final')
+for variant in (0,31):
+    demo=api('demo',variant=variant)
+    state=api('state',demo)
+    assert state['demo'] and state['variant']==variant and len(state['comparison'])==8
+    assert not state['live'] and state['me']['profile']['key']=='amina'
+    for stage,index in enumerate((0,0,0,0,1),1):
+        chosen=api('choose',demo,stage=stage,option=index)
+        assert len(chosen['live'])==8 and all(x['result'] for x in chosen['live'])
+        state=api('demo-next',demo,stage=stage)
+        assert state['stage']==stage+1
+    people={r['key']:r['history'] for r in state['comparison']}
+    assert 'nom' in people['amina']['1']['factor']
+    assert people['erik']['2']['factor'].startswith('Exclusió per nacionalitat')
+    assert people['marc']['3']['status']=='outside' and 'color de pell' in people['marc']['3']['factor']
+    assert people['erik']['3']['competition']=='Adjudicada'
+    assert people['leila']['4']['factor']=='Llindar d’ingressos'
+    assert people['samira']['5']['status']=='partial'
+    assert 'error' not in api('vote',demo,option=1)
+    assert api('demo-next',demo,stage=vote_stage)['stage']==final_stage
 one=api('create')
 two=api('create')
 assert api('state',one)['variant']!=api('state',two)['variant']
-print('OK · escenaris alternatius a les sis rondes amb puntuació pròpia')
-host=api('create',variant=0)
-players=[api('join',code=host['code']) for _ in range(8)]
-api('next',host,stage=0)
-p=players[0]
-assert not api('state',p)['live']
-first=api('choose',p,stage=1,option=1)
-assert len(first['live'])==8 and sum(r['result'] is not None for r in first['live'])==1
-assert not api('state',players[1])['live']
-api('next',host,stage=1)
-assert 'candidatura simulada externa' in api('state',p)['me']['history']['1']['why']
-print('OK · respostes visibles només després de triar, equips pendents i candidatura externa')
+solo=api('join',code=one['code'])
+opened=api('next',one,stage=0)
+assert opened['n']==1 and opened['simulated_count']==7
+assert not api('state',solo)['live']
+response=api('choose',solo,stage=1,option=0)
+assert len(response['live'])==8
+print('OK · cinc àmbits, cinc resultats diferenciats, simulació completa i equips visibles després de triar')

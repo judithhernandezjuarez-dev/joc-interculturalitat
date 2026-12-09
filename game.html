@@ -83,19 +83,19 @@ function trajectories(){
   '</tbody></table></div></section>';
 }
 function matchedEvidence(stage){
- if(![1,3,4].includes(stage))return '';
+ if(![1,3].includes(stage))return '';
  const cases=(state.comparison||[]).filter(row=>['marta','amina','pau'].includes(row.key)&&row.history[stage]?.option===0);
  if(cases.length<2)return '';
- return '<section class="conclusion"><h3>Mateixa tria, tracte diferent</h3><p>Aquests personatges tenen el mateix títol, experiència, contactes i disponibilitat. Compareu què els ha exigit el filtre quan han pres la mateixa decisió.</p>'+list(cases.map(row=>{
+ return '<section class="conclusion"><h3>Mateixa tria, tracte diferent</h3><p>Compareu què els ha exigit el filtre quan han pres la mateixa decisió.</p>'+list(cases.map(row=>{
   const result=row.history[stage];
   return '<strong>'+row.name+' · '+result.points+' punts.</strong> '+result.why;
  }))+'</section>';
 }
-function questions(round){return '<section class="conclusion"><h3>Preguntes per relacionar el resultat amb la teoria</h3>'+list(round.followup)+'</section>';}
+function questions(round){return '<details class="conclusion"><summary>Una pregunta per al debat</summary>'+list(round.followup)+'</details>';}
 function reviewRound(me){
  const closed=rounds()[state.stage-2];
  const next=state.stage===voteStage?'Anar a votar':'Continuar a la ronda '+state.stage;
- return '<section><h2>Què ha passat a la ronda '+(state.stage-1)+'?</h2><p>'+closed.title+' · '+closed.concept+'</p><p>Mireu quina decisió ha pres cada equip i com ha canviat la seva situació.</p></section>'+resolution(state.stage-1)+comparison(me)+matchedEvidence(state.stage-1)+trajectories()+questions(closed)+
+ return '<section><h2>Què ha passat a la ronda '+(state.stage-1)+'?</h2><p>'+closed.title+' · '+closed.concept+'</p><p>Mireu quina decisió ha pres cada equip i com ha canviat la seva situació.</p></section>'+resolution(state.stage-1)+comparison(me)+matchedEvidence(state.stage-1)+questions(closed)+
  '<section class="next-round">'+btn(next,'reviewNext()')+'</section>';
 }
 function comparison(me){
@@ -126,7 +126,7 @@ function conclusion(){
  }).join('');
  return '<section class="conclusion"><h2>Què ens mostra la partida?</h2>'+ends(sorted[0],'Puntuació més alta')+(sorted.length>1&&score(sorted[0])!==score(sorted.at(-1))?ends(sorted.at(-1),'Puntuació més baixa'):'')+
  '<p>'+spread+'Els punts reflecteixen quines portes s’han obert o tancat a cada personatge.</p>'+
- '<h3>On apareix el racisme?</h3><p>La Marta, l’Amina i en Pau tenen el mateix pressupost, títol i contactes. Amb el nom visible, el filtre dona 3 punts a la Marta i 1 a l’Amina perquè li atribueix un origen estranger. Si algun equip ho ha triat, el resultat consta a sota. Al concurs laboral, en Marc pot quedar fora pel color de pell. A en Pau li donen per feta la disponibilitat, mentre que a la Marta li demanen més garanties i a l’Amina li exigeixen una referència local.</p>'+
+ '<h3>On apareix el racisme?</h3><p>La Marta, l’Amina i en Pau tenen el mateix pressupost, títol i contactes. Amb el nom visible, el filtre dona 3 punts a la Marta i 1 a l’Amina perquè li atribueix un origen estranger. Si algun equip ho ha triat, el resultat consta a sota. A l’habitatge, en Marc pot acreditar ingressos i quedar fora pel color de pell. A la consulta, al tràmit d’ajudes i al curs intervenen altres barreres. Fixeu-vos en quina regla ha pesat en cada cas.</p>'+
  '<p><strong>Després del vot.</strong> '+policy+'</p><p class="hint">Les puntuacions són una simulació pedagògica.</p></section>'+
  (rows.length?'<section><h2>Qui ha quedat dins i fora a cada ronda?</h2>'+recap+'</section>':'');
 
@@ -134,13 +134,13 @@ function conclusion(){
 function policies(me){return '<div class="choices">'+model.policies.map((p,i)=>btn(p.axis+' · '+p.label,offline?'soloVote('+i+')':"gameAction('vote',{option:"+i+"})",me.vote!==null)).join('')+'</div>'}
 function round(me){
  const r=rounds()[state.stage-1], outcome=me.history[state.stage];
- const intro='<h2>'+r.title+'</h2><p>'+r.story+'</p><p><strong>'+r.concept+'</strong></p>';
+ const intro='<p class="hint">Ronda '+state.stage+' de '+roundCount+'</p><h2>'+r.title.replace(/^\d+\. /,'')+'</h2><p>'+r.story+'</p>';
  if(outcome)return intro+'<p class="stats">Decisió registrada · '+r.options[outcome.option].label+' · '+outcome.points+' punts'+(r.options[outcome.option].competition&&!offline?' provisionals':'')+'</p><p>'+outcome.why+'</p>'+(offline?btn('Continuar','soloNext()'):demo?btn('Tancar la ronda i comparar','demoNext()'):'<p>La docent obrirà el pas següent.</p>');
- return intro+'<h3>'+r.question+'</h3><p>Teniu <strong>'+me.cash+' fitxes</strong>. La decisió es registra quan premeu el botó.</p><div class="choices">'+r.options.map((o,i)=>{
+ return intro+'<h3>'+r.question+'</h3><p>Trieu una de les tres opcions.</p><div class="choices">'+r.options.map((o,i)=>{
   const missing=o.cost-me.cash;
   const action=offline?'soloChoose('+i+')':"gameAction('choose',{stage:"+state.stage+",option:"+i+"})";
-  const price=o.cost?o.cost+' fitxes':'Sense cost en fitxes';
-  return '<button class="decision" type="button" '+(missing>0?'disabled ':'')+'onclick="'+action+'"><strong>'+o.label+'</strong> · '+price+'<small>'+o.risk+'</small>'+(missing>0?'<small>No disponible · us falten '+missing+' fitxes</small>':'')+'</button>';
+  const price=o.cost?' · '+o.cost+(o.cost===1?' fitxa':' fitxes'):'';
+  return '<button class="decision" type="button" '+(missing>0?'disabled ':'')+'onclick="'+action+'"><strong>'+o.label+'</strong>'+price+'<small>'+o.risk+'</small>'+(missing>0?'<small>No disponible · us falten '+missing+' fitxes</small>':'')+'</button>';
  }).join('')+'</div>';
 }
 function player(){
@@ -148,9 +148,9 @@ function player(){
  if(!offline&&state.stage===0)reviewedStage=0;
  if(!offline&&state.stage===1&&reviewedStage===0)return roster()+'<section class="next-round">'+btn('Veure la primera pregunta','reviewNext()')+'</section>';
  if(!offline&&state.stage>=2&&state.stage<=voteStage&&reviewedStage<state.stage)return reviewRound(me);
- let body=(demo?'<p class="tag">Simulació · Vós i set equips simulats</p>':'')+'<p class="stats">Fitxes '+me.cash+' · Punts '+(me.score+state.bonus)+'</p>';
+ let body=(demo?'<p class="tag">Simulació · Vós i set equips simulats</p>':'')+'<p class="stats">Fitxes '+me.cash+' per gastar · Punts d’accés '+(me.score+state.bonus)+'</p>';
  if(state.stage===0) body+='<h2>Sala d’espera</h2><p>La docent obrirà la primera ronda.</p>';
- if(!offline&&state.comparison.length>1)body+='<p><a href="#comparacio">Veure què els passa als altres equips</a></p>';
+ if(!offline&&state.stage>=2&&state.comparison.length>1)body+='<p><a href="#comparacio">Veure què els passa als altres equips</a></p>';
  if(state.stage>=1&&state.stage<=roundCount) body+=round(me);
  if(!offline&&state.stage===1)body+='<p>'+btn('Tornar a veure els perfils','reviewProfiles()')+'</p>';
  if(state.stage===voteStage)body+='<h2>Voteu una política</h2><p>Trieu quina barrera voleu reduir. Cada equip té un vot.</p>'+(me.vote===null?policies(me):(demo?btn('Veure els resultats','demoNext()'):'<p>Vot registrat. Espereu els resultats.</p>'));
@@ -176,11 +176,11 @@ function render(){
  const incomingStage=!host&&!offline&&state&&state.stage!==lastDrawnStage;
  lastDrawnStage=state?.stage;
  let html;
- if(offline)html=state?player():'<section><h2>Partida individual</h2><p>Rebràs un personatge a l’atzar. Pren sis decisions amb fitxes limitades i simula l’efecte d’una política.</p>'+btn('Repartir personatge','startSolo()')+'</section>';
+ if(offline)html=state?player():'<section><h2>Partida individual</h2><p>Rebràs un personatge a l’atzar. Pren cinc decisions i comprova quines oportunitats obté el teu personatge.</p>'+btn('Repartir personatge','startSolo()')+'</section>';
  else if(credentials&&state)html=(host?teacher():player())+'<p>'+btn(host?'Sortir del panell':'Sortir de la partida','exitRoom()')+'</p>';
  else if(credentials)html='<section><p>Connectant amb la partida…</p>'+btn('Tornar a l’inici','exitRoom()')+'</section>';
- else if(demo)html='<section><h2>Simulació amb vuit personatges</h2><p>Jugareu com l’Amina. Els altres set equips simulats trien a cada ronda. Veureu les seves decisions de seguida que confirmeu la vostra. Compareu els resultats a sota de les vostres opcions.</p>'+btn('Començar la simulació',"gameAction('demo')")+'</section>';
- else if(host)html='<section><h2>Panell docent</h2><p>Creeu una sala i compartiu el codi. Cada equip utilitza un únic dispositiu.</p>'+btn('Crear una partida',"gameAction('create')")+'</section>';
+ else if(demo)html='<section><h2>Simulació amb vuit personatges</h2><p>Jugareu com l’Amina. Els altres set equips simulats trien a cada ronda. Veureu les seves decisions de seguida que confirmeu la vostra. Com funciona: llegiu la situació, trieu una acció i compareu què li ha passat a cadascú. Les fitxes serveixen per pagar algunes accions; els punts indiquen què heu aconseguit.</p>'+btn('Començar la simulació',"gameAction('demo')")+'</section>';
+ else if(host)html='<section><h2>Panell docent</h2><p>Creeu una sala i compartiu el codi. Un dispositiu per equip. A cada ronda trien una de tres accions. Quan hagin triat, tanqueu la ronda per projectar els resultats.</p>'+btn('Crear una partida',"gameAction('create')")+'</section>';
  else {const code=(new URLSearchParams(location.search).get('c')||'').replace(/[^A-Z0-9]/gi,'').slice(0,6);html='<section><h2>Entrar com a equip</h2><form onsubmit="join(event)"><label for="code">Codi de partida</label><br><input id="code" maxlength="6" minlength="6" autocomplete="off" required value="'+code+'"> <button>Entrar</button></form></section><p><a href="/docent">Panell docent</a> · <a href="/demo">Provar una simulació</a></p>';}
  if(html!==latest){const expanded=new Set([...app.querySelectorAll('details[open][data-team]')].map(d=>d.dataset.team));app.innerHTML=html;for(const d of app.querySelectorAll('details[data-team]'))d.open=expanded.has(d.dataset.team);latest=html;}
  if(incomingStage)window.scrollTo(0,0);

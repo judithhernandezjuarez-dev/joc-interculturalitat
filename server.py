@@ -75,9 +75,9 @@ def play_simulated(room, code, stage):
     if not 1<=stage<=ROUND_COUNT:
         return
     choices={
-        'marta':[0,2,0,0,1,2],'amina':[0,2,0,0,2,2],'leila':[1,1,0,1,2,3],
-        'erik':[1,0,0,2,0,3],'joan':[2,1,2,2,2,3],'samira':[3,2,2,2,3,2],
-        'marc':[1,2,0,0,2,1],'pau':[0,2,0,0,0,2]
+        'marta':[0,0,0,0,0],'amina':[0,1,0,0,1],'leila':[2,2,0,0,2],
+        'erik':[1,0,0,0,0],'joan':[1,2,1,1,1],'samira':[2,1,2,2,2],
+        'marc':[0,0,0,0,0],'pau':[0,0,0,0,0]
     }
     options=room['rounds'][stage-1]['options']
     for token,p in room['players'].items():
