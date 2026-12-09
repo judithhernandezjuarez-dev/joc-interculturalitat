@@ -36,7 +36,7 @@
     {
       "key": "leila",
       "name": "Leila Haddad",
-      "cash": 7,
+      "cash": 4,
       "bio": "Arquitecta formada al Marroc, amb estalvis, xarxa professional internacional i autorització de residència i treball. El reconeixement del títol és pendent.",
       "card": "Disposa de marge econòmic per esperar. En el circuit local, el títol requereix reconeixement per a una feina regulada.",
       "advantages": [
@@ -47,23 +47,23 @@
       "barriers": [
         "El reconeixement pendent del seu títol li tanca la plaça regulada. La regla de la consulta limita el seu vot (nacionalitat)."
       ],
-      "brief": "7 fitxes. Arquitecta, estalvis i xarxa professional. Reconeixement del títol pendent."
+      "brief": "4 fitxes. Arquitecta, estalvis i xarxa professional. Reconeixement del títol pendent."
     },
     {
       "key": "erik",
       "name": "Erik Lind",
-      "cash": 8,
+      "cash": 4,
       "bio": "Enginyer suec de 67 anys que s’ha instal·lat a Catalunya. Té estalvis, una empresa que l’avala i contactes que li obren portes.",
       "card": "El suport empresarial li estalvia gestions. La seva mobilitat migratòria es llegeix com a experiència internacional.",
       "advantages": [
-        "Té el pressupost més alt del joc (capital econòmic).",
+        "Té quatre fitxes (capital econòmic) i pot mobilitzar un aval professional.",
         "Una empresa l’avala i li obre portes (capital social).",
         "La seva experiència internacional rep prestigi (capital simbòlic)."
       ],
       "barriers": [
         "La regla fictícia de la consulta li impedeix votar per nacionalitat, tot i tenir diners i aval professional."
       ],
-      "brief": "8 fitxes. Enginyer, estalvis i aval d’una empresa. La regla de la consulta li impedeix votar."
+      "brief": "4 fitxes. Enginyer, estalvis i aval d’una empresa. La regla de la consulta li impedeix votar."
     },
     {
       "key": "joan",
@@ -83,7 +83,7 @@
     {
       "key": "samira",
       "name": "Samira Diallo",
-      "cash": 3,
+      "cash": 2,
       "bio": "Dona de 65 anys que va migrar del Senegal. Té experiència en cures, una xarxa veïnal, ingressos irregulars i cap autorització de treball en vigor. Té responsabilitats de cura familiar.",
       "card": "L’oficina combina un horari rígid amb un tracte racialitzat. Una oferta formal queda fora d’abast mentre falta l’autorització.",
       "advantages": [
@@ -94,7 +94,7 @@
         "L’autorització de treball limita l’accés a l’oferta formal (situació administrativa).",
         "A l’audiència s’entrecreuen horari de cures, cost del suport i tracte racialitzat (interseccionalitat)."
       ],
-      "brief": "3 fitxes. Experiència de cures, xarxa veïnal i responsabilitats familiars. No té autorització de treball vigent."
+      "brief": "2 fitxes. Experiència de cures, xarxa veïnal i responsabilitats familiars. No té autorització de treball vigent."
     },
     {
       "key": "marc",
@@ -160,7 +160,29 @@
             "amina": "Racisme per l’origen percebut a través del nom",
             "samira": "Autorització de treball"
           },
-          "partial": {}
+          "partial": {},
+          "lens": {
+            "for": "Capital cultural (formació i experiència)",
+            "against": "Filtre amb el nom visible"
+          },
+          "profileLens": {
+            "amina": {
+              "for": "Capital cultural (mateix currículum)",
+              "against": "Racialització del nom → discriminació racial directa"
+            },
+            "marta": {
+              "for": "Capital cultural i privilegi racial (nom llegit com a local)",
+              "against": "No s’activa cap barrera específica en aquesta tria"
+            },
+            "pau": {
+              "for": "Capital cultural i privilegi racial (nom llegit com a local)",
+              "against": "No s’activa cap barrera específica en aquesta tria"
+            },
+            "samira": {
+              "for": "Experiència laboral (capital cultural incorporat)",
+              "against": "Situació administrativa: autorització de treball"
+            }
+          }
         },
         {
           "label": "Demanar una recomanació personal",
@@ -189,6 +211,19 @@
           },
           "partial": {
             "erik": "Capital social reconegut per l’empresa"
+          },
+          "lens": {
+            "for": "Capital social (contacte que presenta la candidatura)",
+            "against": "Reconeixement desigual de les recomanacions"
+          },
+          "profileLens": {
+            "erik": {
+              "for": "Capital social i capital simbòlic (aval professional reconegut)"
+            },
+            "joan": {
+              "for": "Capital social veïnal",
+              "against": "Reconeixement desigual: l’empresa descarta l’aval veïnal"
+            }
           }
         },
         {
@@ -207,6 +242,10 @@
           "blocked": {},
           "partial": {
             "leila": "Capital cultural reconegut mitjançant una prova"
+          },
+          "lens": {
+            "for": "Capital cultural incorporat (competència demostrada)",
+            "against": "Accés limitat a la llista de reserva"
           }
         }
       ]
@@ -246,7 +285,25 @@
             "leila": "Exclusió per nacionalitat segons el reglament fictici",
             "samira": "Exclusió per nacionalitat segons el reglament fictici"
           },
-          "partial": {}
+          "partial": {},
+          "lens": {
+            "for": "Representació (dret de vot segons el cens)",
+            "against": "Cap barrera addicional en aquesta tria"
+          },
+          "profileLens": {
+            "erik": {
+              "for": "Residència al barri",
+              "against": "Representació: exclusió del cens per nacionalitat"
+            },
+            "leila": {
+              "for": "Residència al barri",
+              "against": "Representació: exclusió del cens per nacionalitat"
+            },
+            "samira": {
+              "for": "Residència al barri",
+              "against": "Representació: exclusió del cens per nacionalitat"
+            }
+          }
         },
         {
           "label": "Defensar una proposta a l’audiència",
@@ -269,6 +326,20 @@
           "partial": {
             "samira": "Cures, cost i tracte racialitzat",
             "amina": "Racialització de la veu"
+          },
+          "lens": {
+            "for": "Representació (torn de paraula abans de decidir)",
+            "against": "Horari i cost d’accés a l’audiència"
+          },
+          "profileLens": {
+            "samira": {
+              "for": "Capital cultural incorporat (experiència de cures)",
+              "against": "Interseccionalitat: responsabilitat de cures, cost i tracte racialitzat"
+            },
+            "amina": {
+              "for": "Representació (accés al torn de paraula)",
+              "against": "Racialització: li qüestionen la pertinença al barri"
+            }
           }
         },
         {
@@ -287,6 +358,10 @@
           "blocked": {},
           "partial": {
             "joan": "Capital social veïnal"
+          },
+          "lens": {
+            "for": "Representació (la proposta queda registrada)",
+            "against": "Sense torn de rèplica durant la decisió"
           }
         }
       ]
@@ -343,6 +418,27 @@
             "opportunity": "pis de l’agència",
             "won": "Us adjudiquen el pis.",
             "lost": "El pis s’adjudica a una altra candidatura."
+          },
+          "lens": {
+            "for": "Capital econòmic (ingressos acreditables)",
+            "against": "Una sola plaça i filtre de solvència"
+          },
+          "profileLens": {
+            "marc": {
+              "for": "Capital econòmic (ingressos acreditables)",
+              "against": "Discriminació racial directa pel color de pell"
+            },
+            "amina": {
+              "for": "Capital econòmic (ingressos acreditables)",
+              "against": "Discriminació racial directa per l’origen percebut"
+            },
+            "joan": {
+              "for": "Ingressos demostrables",
+              "against": "Classe social: es descarta qui no té nòmina estable"
+            },
+            "erik": {
+              "for": "Capital econòmic i capital simbòlic (aval empresarial reconegut)"
+            }
           }
         },
         {
@@ -366,6 +462,15 @@
           "partial": {
             "joan": "Capital social veïnal",
             "erik": "L’aval professional no compta en aquest circuit"
+          },
+          "lens": {
+            "for": "Capital social (aval veïnal)",
+            "against": "Allotjament inicial provisional"
+          },
+          "profileLens": {
+            "joan": {
+              "for": "Capital social veïnal (aval de la veïna)"
+            }
           }
         },
         {
@@ -377,7 +482,11 @@
           "status": "partial",
           "effects": {},
           "blocked": {},
-          "partial": {}
+          "partial": {},
+          "lens": {
+            "for": "Accés a un recurs de protecció immediata",
+            "against": "Manca de continuïtat en l’allotjament"
+          }
         }
       ]
     },
@@ -421,7 +530,29 @@
             "joan": "Justificants limitats per ingressos irregulars",
             "samira": "Identificació i documentació del tràmit"
           },
-          "partial": {}
+          "partial": {},
+          "lens": {
+            "for": "Capital cultural (maneig del tràmit) i documentació admesa",
+            "against": "Requisits digitals i administratius"
+          },
+          "profileLens": {
+            "leila": {
+              "for": "Capital cultural (possibilitat de fer el tràmit)",
+              "against": "Llindar d’ingressos de l’ajut"
+            },
+            "erik": {
+              "for": "Capital cultural (possibilitat de fer el tràmit)",
+              "against": "Llindar d’ingressos de l’ajut"
+            },
+            "joan": {
+              "for": "Possibilitat de presentar la sol·licitud",
+              "against": "Classe social i barrera administrativa: justificants irregulars"
+            },
+            "samira": {
+              "for": "Possibilitat d’iniciar la sol·licitud",
+              "against": "Situació administrativa: el tràmit no admet la documentació"
+            }
+          }
         },
         {
           "label": "Demanar una cita amb serveis socials",
@@ -454,6 +585,24 @@
           },
           "partial": {
             "samira": "Acompanyament administratiu amb resolució pendent"
+          },
+          "lens": {
+            "for": "Acompanyament administratiu (accés a recursos)",
+            "against": "Cost de temps i desplaçament"
+          },
+          "profileLens": {
+            "leila": {
+              "for": "Accés a l’acompanyament administratiu",
+              "against": "Llindar d’ingressos de l’ajut"
+            },
+            "erik": {
+              "for": "Accés a l’acompanyament administratiu",
+              "against": "Llindar d’ingressos de l’ajut"
+            },
+            "samira": {
+              "for": "Acompanyament administratiu i reconeixement de proves alternatives",
+              "against": "Temps d’espera fins que es resolgui l’ajut"
+            }
           }
         },
         {
@@ -477,6 +626,15 @@
           "partial": {
             "samira": "Capital social veïnal",
             "joan": "Capital social veïnal"
+          },
+          "lens": {
+            "for": "Capital social (suport del veïnat)",
+            "against": "Suport puntual sense continuïtat"
+          },
+          "profileLens": {
+            "samira": {
+              "for": "Capital social veïnal (xarxa que ajuda amb la factura)"
+            }
           }
         }
       ]
@@ -505,13 +663,36 @@
             "joan": [
               -2,
               "Els canvis de torn dificulten l’assistència regular."
+            ],
+            "erik": [
+              -2,
+              "Amb 67 anys, l’orientador us desaconsella el grup amb certificat perquè pressuposa que us costarà seguir el ritme. Se us desvia a un grup d’oients, tot i complir els requisits."
             ]
           },
           "blocked": {
             "samira": "Cost de les cures i horari del centre"
           },
           "partial": {
-            "joan": "Horaris laborals imprevisibles"
+            "joan": "Horaris laborals imprevisibles",
+            "erik": "Edatisme en l’orientació al curs"
+          },
+          "lens": {
+            "for": "Capital cultural institucionalitzat (certificat)",
+            "against": "Horari fix i necessitat de cobrir les cures"
+          },
+          "profileLens": {
+            "samira": {
+              "for": "Capital cultural incorporat (experiència de cures)",
+              "against": "Interseccionalitat: divisió de gènere de les cures, classe social i horari fix"
+            },
+            "joan": {
+              "for": "Experiència i interès per formar-se",
+              "against": "Classe social: poca autonomia sobre els torns"
+            },
+            "erik": {
+              "for": "Capital cultural (formació i experiència prèvies)",
+              "against": "Edatisme: es pressuposa menys capacitat d’aprenentatge per l’edat"
+            }
           }
         },
         {
@@ -530,6 +711,16 @@
           "blocked": {},
           "partial": {
             "samira": "Suport de la xarxa i flexibilitat horària"
+          },
+          "lens": {
+            "for": "Flexibilitat horària (possibilitat de conciliar)",
+            "against": "Certificació encara pendent"
+          },
+          "profileLens": {
+            "samira": {
+              "for": "Capital social veïnal i flexibilitat horària",
+              "against": "Responsabilitats de cures i poc temps per estudiar"
+            }
           }
         },
         {
@@ -553,6 +744,19 @@
           "partial": {
             "leila": "Capital cultural acreditat amb portafolis",
             "samira": "Experiència pràctica difícil de documentar"
+          },
+          "lens": {
+            "for": "Capital cultural incorporat (experiència prèvia)",
+            "against": "Cal aportar proves acceptades pel centre"
+          },
+          "profileLens": {
+            "leila": {
+              "for": "Capital cultural incorporat reconegut mitjançant el portafolis"
+            },
+            "samira": {
+              "for": "Capital cultural incorporat (experiència de cures)",
+              "against": "Reconeixement desigual: el centre exigeix proves escrites"
+            }
           }
         }
       ]
@@ -620,7 +824,29 @@
             "amina": "Racisme per l’origen percebut a través del nom",
             "samira": "Autorització de treball"
           },
-          "partial": {}
+          "partial": {},
+          "lens": {
+            "for": "Capital cultural (formació i experiència)",
+            "against": "Filtre amb el nom visible"
+          },
+          "profileLens": {
+            "amina": {
+              "for": "Capital cultural (mateix currículum)",
+              "against": "Racialització del nom → discriminació racial directa"
+            },
+            "marta": {
+              "for": "Capital cultural i privilegi racial (nom llegit com a local)",
+              "against": "No s’activa cap barrera específica en aquesta tria"
+            },
+            "pau": {
+              "for": "Capital cultural i privilegi racial (nom llegit com a local)",
+              "against": "No s’activa cap barrera específica en aquesta tria"
+            },
+            "samira": {
+              "for": "Experiència laboral (capital cultural incorporat)",
+              "against": "Situació administrativa: autorització de treball"
+            }
+          }
         },
         {
           "label": "Demanar una recomanació personal",
@@ -649,6 +875,19 @@
           },
           "partial": {
             "erik": "Capital social reconegut per l’empresa"
+          },
+          "lens": {
+            "for": "Capital social (contacte que presenta la candidatura)",
+            "against": "Reconeixement desigual de les recomanacions"
+          },
+          "profileLens": {
+            "erik": {
+              "for": "Capital social i capital simbòlic (aval professional reconegut)"
+            },
+            "joan": {
+              "for": "Capital social veïnal",
+              "against": "Reconeixement desigual: l’empresa descarta l’aval veïnal"
+            }
           }
         },
         {
@@ -667,6 +906,10 @@
           "blocked": {},
           "partial": {
             "leila": "Capital cultural reconegut mitjançant una prova"
+          },
+          "lens": {
+            "for": "Capital cultural incorporat (competència demostrada)",
+            "against": "Accés limitat a la llista de reserva"
           }
         }
       ]
@@ -706,7 +949,25 @@
             "leila": "Exclusió per nacionalitat segons el reglament fictici",
             "samira": "Exclusió per nacionalitat segons el reglament fictici"
           },
-          "partial": {}
+          "partial": {},
+          "lens": {
+            "for": "Representació (dret de vot segons el cens)",
+            "against": "Cap barrera addicional en aquesta tria"
+          },
+          "profileLens": {
+            "erik": {
+              "for": "Residència al barri",
+              "against": "Representació: exclusió del cens per nacionalitat"
+            },
+            "leila": {
+              "for": "Residència al barri",
+              "against": "Representació: exclusió del cens per nacionalitat"
+            },
+            "samira": {
+              "for": "Residència al barri",
+              "against": "Representació: exclusió del cens per nacionalitat"
+            }
+          }
         },
         {
           "label": "Defensar una proposta a l’audiència",
@@ -729,6 +990,20 @@
           "partial": {
             "samira": "Cures, cost i tracte racialitzat",
             "amina": "Racialització de la veu"
+          },
+          "lens": {
+            "for": "Representació (torn de paraula abans de decidir)",
+            "against": "Horari i cost d’accés a l’audiència"
+          },
+          "profileLens": {
+            "samira": {
+              "for": "Capital cultural incorporat (experiència de cures)",
+              "against": "Interseccionalitat: responsabilitat de cures, cost i tracte racialitzat"
+            },
+            "amina": {
+              "for": "Representació (accés al torn de paraula)",
+              "against": "Racialització: li qüestionen la pertinença al barri"
+            }
           }
         },
         {
@@ -747,6 +1022,10 @@
           "blocked": {},
           "partial": {
             "joan": "Capital social veïnal"
+          },
+          "lens": {
+            "for": "Representació (la proposta queda registrada)",
+            "against": "Sense torn de rèplica durant la decisió"
           }
         }
       ]
@@ -803,6 +1082,27 @@
             "opportunity": "habitació de la immobiliària",
             "won": "Us adjudiquen l’habitació.",
             "lost": "L’habitació s’adjudica a una altra candidatura."
+          },
+          "lens": {
+            "for": "Capital econòmic (ingressos acreditables)",
+            "against": "Una sola plaça i filtre de solvència"
+          },
+          "profileLens": {
+            "marc": {
+              "for": "Capital econòmic (ingressos acreditables)",
+              "against": "Discriminació racial directa pel color de pell"
+            },
+            "amina": {
+              "for": "Capital econòmic (ingressos acreditables)",
+              "against": "Discriminació racial directa per l’origen percebut"
+            },
+            "joan": {
+              "for": "Ingressos demostrables",
+              "against": "Classe social: es descarta qui no té nòmina estable"
+            },
+            "erik": {
+              "for": "Capital econòmic i capital simbòlic (aval empresarial reconegut)"
+            }
           }
         },
         {
@@ -826,6 +1126,15 @@
           "partial": {
             "joan": "Capital social veïnal",
             "erik": "L’aval professional no compta en aquest circuit"
+          },
+          "lens": {
+            "for": "Capital social (aval veïnal)",
+            "against": "Allotjament inicial provisional"
+          },
+          "profileLens": {
+            "joan": {
+              "for": "Capital social veïnal (aval de la veïna)"
+            }
           }
         },
         {
@@ -837,7 +1146,11 @@
           "status": "partial",
           "effects": {},
           "blocked": {},
-          "partial": {}
+          "partial": {},
+          "lens": {
+            "for": "Accés a un recurs de protecció immediata",
+            "against": "Manca de continuïtat en l’allotjament"
+          }
         }
       ]
     },
@@ -881,7 +1194,29 @@
             "joan": "Justificants limitats per ingressos irregulars",
             "samira": "Identificació i documentació del tràmit"
           },
-          "partial": {}
+          "partial": {},
+          "lens": {
+            "for": "Capital cultural (maneig del tràmit) i documentació admesa",
+            "against": "Requisits digitals i administratius"
+          },
+          "profileLens": {
+            "leila": {
+              "for": "Capital cultural (possibilitat de fer el tràmit)",
+              "against": "Llindar d’ingressos de l’ajut"
+            },
+            "erik": {
+              "for": "Capital cultural (possibilitat de fer el tràmit)",
+              "against": "Llindar d’ingressos de l’ajut"
+            },
+            "joan": {
+              "for": "Possibilitat de presentar la sol·licitud",
+              "against": "Classe social i barrera administrativa: justificants irregulars"
+            },
+            "samira": {
+              "for": "Possibilitat d’iniciar la sol·licitud",
+              "against": "Situació administrativa: el tràmit no admet la documentació"
+            }
+          }
         },
         {
           "label": "Demanar una cita amb serveis socials",
@@ -914,6 +1249,24 @@
           },
           "partial": {
             "samira": "Acompanyament administratiu amb resolució pendent"
+          },
+          "lens": {
+            "for": "Acompanyament administratiu (accés a recursos)",
+            "against": "Cost de temps i desplaçament"
+          },
+          "profileLens": {
+            "leila": {
+              "for": "Accés a l’acompanyament administratiu",
+              "against": "Llindar d’ingressos de l’ajut"
+            },
+            "erik": {
+              "for": "Accés a l’acompanyament administratiu",
+              "against": "Llindar d’ingressos de l’ajut"
+            },
+            "samira": {
+              "for": "Acompanyament administratiu i reconeixement de proves alternatives",
+              "against": "Temps d’espera fins que es resolgui l’ajut"
+            }
           }
         },
         {
@@ -937,6 +1290,15 @@
           "partial": {
             "samira": "Capital social veïnal",
             "joan": "Capital social veïnal"
+          },
+          "lens": {
+            "for": "Capital social (suport del veïnat)",
+            "against": "Suport puntual sense continuïtat"
+          },
+          "profileLens": {
+            "samira": {
+              "for": "Capital social veïnal (xarxa que ajuda amb la factura)"
+            }
           }
         }
       ]
@@ -965,13 +1327,36 @@
             "joan": [
               -2,
               "Els canvis de torn dificulten l’assistència regular."
+            ],
+            "erik": [
+              -2,
+              "Amb 67 anys, l’orientador us desaconsella el grup amb certificat perquè pressuposa que us costarà seguir el ritme. Se us desvia a un grup d’oients, tot i complir els requisits."
             ]
           },
           "blocked": {
             "samira": "Cost de les cures i horari del centre"
           },
           "partial": {
-            "joan": "Horaris laborals imprevisibles"
+            "joan": "Horaris laborals imprevisibles",
+            "erik": "Edatisme en l’orientació al curs"
+          },
+          "lens": {
+            "for": "Capital cultural institucionalitzat (certificat)",
+            "against": "Horari fix i necessitat de cobrir les cures"
+          },
+          "profileLens": {
+            "samira": {
+              "for": "Capital cultural incorporat (experiència de cures)",
+              "against": "Interseccionalitat: divisió de gènere de les cures, classe social i horari fix"
+            },
+            "joan": {
+              "for": "Experiència i interès per formar-se",
+              "against": "Classe social: poca autonomia sobre els torns"
+            },
+            "erik": {
+              "for": "Capital cultural (formació i experiència prèvies)",
+              "against": "Edatisme: es pressuposa menys capacitat d’aprenentatge per l’edat"
+            }
           }
         },
         {
@@ -990,6 +1375,16 @@
           "blocked": {},
           "partial": {
             "samira": "Suport de la xarxa i flexibilitat horària"
+          },
+          "lens": {
+            "for": "Flexibilitat horària (possibilitat de conciliar)",
+            "against": "Certificació encara pendent"
+          },
+          "profileLens": {
+            "samira": {
+              "for": "Capital social veïnal i flexibilitat horària",
+              "against": "Responsabilitats de cures i poc temps per estudiar"
+            }
           }
         },
         {
@@ -1013,6 +1408,19 @@
           "partial": {
             "leila": "Capital cultural acreditat amb portafolis",
             "samira": "Experiència pràctica difícil de documentar"
+          },
+          "lens": {
+            "for": "Capital cultural incorporat (experiència prèvia)",
+            "against": "Cal aportar proves acceptades pel centre"
+          },
+          "profileLens": {
+            "leila": {
+              "for": "Capital cultural incorporat reconegut mitjançant el portafolis"
+            },
+            "samira": {
+              "for": "Capital cultural incorporat (experiència de cures)",
+              "against": "Reconeixement desigual: el centre exigeix proves escrites"
+            }
           }
         }
       ]
