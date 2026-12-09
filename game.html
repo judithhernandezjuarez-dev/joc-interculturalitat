@@ -61,7 +61,7 @@ function roster(){
  return '<section id="perfils"><h2>Amb qui competiu?</h2><p>Si algun perfil queda sense equip, el joc l’incorpora com a equip simulat. A classe només voten els equips reals.</p><div class="grid">'+cards.map(({profile:p,label})=>{
   const portrait=window.PORTRAITS?.[p.key];
   return '<article>'+(portrait?'<img class="portrait" src="'+portrait+'" alt="">':'')+
-    '<h3>'+label+'</h3><p>'+p.brief+'</p></article>';
+    '<h3>'+label+'</h3><p><strong>'+p.initialPoints+' punts de partida</strong></p><p>'+p.brief+'</p></article>';
  }).join('')+'</div></section>';
 }
 function liveChoices(){
@@ -78,8 +78,8 @@ function trajectories(){
  const rows=state.comparison||[];
  const closed=Math.min(roundCount,state.stage-1);
  if(offline||!rows.length||closed<1)return '';
- return '<section><h2>Com evoluciona cada equip?</h2><p>Punts de cada ronda i acumulat. Els equips simulats apareixen identificats.</p><div class="trajectory" tabindex="0"><table><thead><tr><th>Equip</th>'+rounds().slice(0,closed).map((_,i)=>'<th>Ronda '+(i+1)+'</th>').join('')+'<th>Total</th></tr></thead><tbody>'+
-  rows.map(row=>'<tr><th scope="row">'+teamLabel(row)+'</th>'+rounds().slice(0,closed).map((_,i)=>{const entry=row.history[i+1];return '<td>'+(entry?entry.points+' punts<br>'+statusLabel[entry.status]:'Sense tria')+'</td>';}).join('')+'<td><strong>'+(row.score+row.bonus)+'</strong></td></tr>').join('')+
+ return '<section><h2>Com evoluciona cada equip?</h2><p>Punts de cada ronda i acumulat. Els equips simulats apareixen identificats.</p><div class="trajectory" tabindex="0"><table><thead><tr><th>Equip</th><th>Punts de partida</th>'+rounds().slice(0,closed).map((_,i)=>'<th>Ronda '+(i+1)+'</th>').join('')+'<th>Total</th></tr></thead><tbody>'+
+  rows.map(row=>'<tr><th scope="row">'+teamLabel(row)+'</th><td>'+row.initialPoints+'</td>'+rounds().slice(0,closed).map((_,i)=>{const entry=row.history[i+1];return '<td>'+(entry?entry.points+' punts<br>'+statusLabel[entry.status]:'Sense tria')+'</td>';}).join('')+'<td><strong>'+(row.score+row.bonus)+'</strong></td></tr>').join('')+
   '</tbody></table></div></section>';
 }
 function matchedEvidence(stage){
@@ -109,7 +109,7 @@ function comparison(me){
   const p=model.profiles.find(p=>p.key===r.key),v=r.history[last], own=mine?.id===r.id;
   const relative=mine&&!own?'<p class="tag">Respecte a vosaltres · '+delta(pointOf(r)-pointOf(mine),'punts')+' · '+delta(r.cash-mine.cash,'fitxes')+'</p>':'';
   const recent=v?'<p class="tag"><strong>'+statusLabel[v.status]+'</strong>'+(v.factor?' · '+v.factor:'')+'</p><p><strong>Ha triat:</strong> '+rounds()[last-1].options[v.option].label+'</p><p><strong>Què li ha passat:</strong> '+v.why+' <strong>'+ (v.points>0?'+':'')+v.points+' punts.</strong></p>'+theoryFactors(rounds()[last-1].options[v.option],r.key):last>=1?'<p>Sense decisió registrada a la darrera ronda tancada.</p>':'';
-  return '<article class="'+(own?'mine':'')+'"><h3>Equip '+r.id+' · '+r.name+(r.simulated?' · Simulat':'')+(own?' · El vostre equip':'')+'</h3><p><strong>'+pointOf(r)+' punts · '+r.cash+' fitxes disponibles</strong><br>'+r.initial+' fitxes inicials'+(final?' · Polítiques +'+r.bonus+' punts':'')+'</p>'+relative+recent+'<details data-team="'+r.id+'"><summary>Privilegis, barreres i decisions</summary>'+resources(p)+Object.entries(r.history).filter(([i])=>Number(i)!==last).map(([i,v])=>'<p><strong>'+rounds()[i-1].title+'</strong><br>'+rounds()[i-1].options[v.option].label+' · '+v.points+' punts. '+v.why+'</p>'+theoryFactors(rounds()[i-1].options[v.option],r.key)).join('')+'</details></article>';
+  return '<article class="'+(own?'mine':'')+'"><h3>Equip '+r.id+' · '+r.name+(r.simulated?' · Simulat':'')+(own?' · El vostre equip':'')+'</h3><p><strong>'+pointOf(r)+' punts · '+r.cash+' fitxes disponibles</strong><br>'+r.initial+' fitxes inicials · '+r.initialPoints+' punts de partida'+(final?' · Polítiques +'+r.bonus+' punts':'')+'</p>'+relative+recent+'<details data-team="'+r.id+'"><summary>Privilegis, barreres i decisions</summary>'+resources(p)+Object.entries(r.history).filter(([i])=>Number(i)!==last).map(([i,v])=>'<p><strong>'+rounds()[i-1].title+'</strong><br>'+rounds()[i-1].options[v.option].label+' · '+v.points+' punts. '+v.why+'</p>'+theoryFactors(rounds()[i-1].options[v.option],r.key)).join('')+'</details></article>';
  }).join('')+'</div></section>';
 }
 function conclusion(){
@@ -125,7 +125,7 @@ function conclusion(){
   return resolution(i+1)+(affected.length?'<h4>'+r.title+' · Barreres observades</h4><ul>'+affected.join('')+'</ul>':'');
  }).join('');
  return '<section class="conclusion"><h2>Què ens mostra la partida?</h2>'+ends(sorted[0],'Puntuació més alta')+(sorted.length>1&&score(sorted[0])!==score(sorted.at(-1))?ends(sorted.at(-1),'Puntuació més baixa'):'')+
- '<p>'+spread+'Els punts reflecteixen quines portes s’han obert o tancat a cada personatge.</p>'+
+ '<p>'+spread+'El total suma els punts de partida, els resultats de les rondes i l’efecte de la política votada. La puntuació inicial representa avantatges i barreres previs dins de la simulació.</p>'+
  '<h3>On apareix el racisme?</h3><p>La Marta, l’Amina i en Pau tenen el mateix pressupost, títol i contactes. Amb el nom visible, el filtre dona 3 punts a la Marta i 1 a l’Amina perquè li atribueix un origen estranger. Si algun equip ho ha triat, el resultat consta a sota. A l’habitatge, en Marc pot acreditar ingressos i quedar fora pel color de pell. A la consulta, al tràmit d’ajudes i al curs intervenen altres barreres. Fixeu-vos en quina regla ha pesat en cada cas.</p>'+
  '<p><strong>Després del vot.</strong> '+policy+'</p><p class="hint">Les puntuacions són una simulació pedagògica.</p></section>'+
  (rows.length?'<section><h2>Qui ha quedat dins i fora a cada ronda?</h2>'+recap+'</section>':'');
@@ -152,13 +152,13 @@ function player(){
  if(!offline&&state.stage===0)reviewedStage=0;
  if(!offline&&state.stage===1&&reviewedStage===0)return roster()+'<section class="next-round">'+btn('Veure la primera pregunta','reviewNext()')+'</section>';
  if(!offline&&state.stage>=2&&state.stage<=voteStage&&reviewedStage<state.stage)return reviewRound(me);
- let body=(demo?'<p class="tag">Simulació · Vós i set equips simulats</p>':'')+'<p class="stats">Fitxes '+me.cash+' per gastar · Punts d’accés '+(me.score+state.bonus)+'</p>';
+ let body=(demo?'<p class="tag">Simulació · Vós i set equips simulats</p>':'')+'<p class="stats">Fitxes '+me.cash+' per gastar · Punts d’accés '+(me.profile.initialPoints+me.score+state.bonus)+'</p>';
  if(state.stage===0) body+='<h2>Sala d’espera</h2><p>La docent obrirà la primera ronda.</p>';
  if(!offline&&state.stage>=2&&state.comparison.length>1)body+='<p><a href="#comparacio">Veure què els passa als altres equips</a></p>';
  if(state.stage>=1&&state.stage<=roundCount) body+=round(me);
  if(!offline&&state.stage===1)body+='<p>'+btn('Tornar a veure els perfils','reviewProfiles()')+'</p>';
  if(state.stage===voteStage)body+='<h2>Voteu una política</h2><p>Trieu quina barrera voleu reduir. Cada equip té un vot.</p>'+(me.vote===null?policies(me):(demo?btn('Veure els resultats','demoNext()'):'<p>Vot registrat. Espereu els resultats.</p>'));
- if(final)body+='<h2>Resultats</h2>'+tally+'<p>'+(state.winner===null?'Cap política aprovada.':model.policies[state.winner].impact)+'</p><p>Punts de les decisions '+me.score+' · Canvi per la política +'+state.bonus+(offline?'':' · Total de la sala '+state.total)+'</p>'+Object.entries(me.history).map(([i,v])=>'<p><strong>'+rounds()[i-1].title+'</strong> · '+v.points+' punts. '+v.why+'</p>').join('')+(offline?btn('Tornar a jugar','startSolo()'):'<p>La docent pot obrir una partida nova amb els mateixos equips.</p>');
+ if(final)body+='<h2>Resultats</h2>'+tally+'<p>'+(state.winner===null?'Cap política aprovada.':model.policies[state.winner].impact)+'</p><p>Punts de partida '+me.profile.initialPoints+' · Punts de les decisions '+me.score+' · Canvi per la política +'+state.bonus+(offline?'':' · Total de la sala '+state.total)+'</p>'+Object.entries(me.history).map(([i,v])=>'<p><strong>'+rounds()[i-1].title+'</strong> · '+v.points+' punts. '+v.why+'</p>').join('')+(offline?btn('Tornar a jugar','startSolo()'):'<p>La docent pot obrir una partida nova amb els mateixos equips.</p>');
  return final&&!offline?comparison(me)+trajectories()+'<section>'+body+'</section>'+conclusion()+card(me.profile):'<section>'+body+'</section>'+liveChoices()+(final?conclusion():'')+(state.stage===0?roster():'')+card(me.profile)+(state.stage>=1?comparison(me):'');
 }
 function teacher(){

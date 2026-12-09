@@ -211,7 +211,7 @@ def act(data):
         bonus=int(stage==FINAL and winner is not None and
                   p['profile']['key'] in MODEL['policies'][winner]['targets'])*2
         rows.append({'id':p['id'],'key':p['profile']['key'],'name':p['profile']['name'],
-                     'score':p['score'],'bonus':bonus,'cash':p['cash'],'history':p['history'],
+                     'score':p['profile']['initialPoints']+p['score'],'bonus':bonus,'cash':p['cash'],'history':p['history'],
                      'simulated':bool(p.get('simulated'))})
     closed_rows=[]
     for row in rows:
@@ -220,8 +220,8 @@ def act(data):
         choices=[room['rounds'][i-1]['options'][v['option']] for i,v in history.items()]
         spent=sum(o['cost']-o.get('gain',0) for o in choices)
         closed_rows.append({
-            'id':row['id'],'key':row['key'],'name':row['name'],'initial':profile['cash'],
-            'cash':profile['cash']-spent,'score':sum(v['points'] for v in history.values()),
+            'id':row['id'],'key':row['key'],'name':row['name'],'initial':profile['cash'],'initialPoints':profile['initialPoints'],
+            'cash':profile['cash']-spent,'score':profile['initialPoints']+sum(v['points'] for v in history.values()),
             'bonus':row['bonus'],'history':history,'simulated':row['simulated']
         })
     real_players=[p for p in players.values() if not p.get('simulated')]

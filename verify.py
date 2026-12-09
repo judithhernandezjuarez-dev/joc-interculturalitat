@@ -47,13 +47,16 @@ with cf.ThreadPoolExecutor(max_workers=16) as pool:
     assert final['total']==sum(r['score']+r['bonus'] for r in final['rows'])
     assert all(r['bonus']==(2 if r['key'] in ('joan','samira') else 0) for r in final['rows'])
     reset=api('reset',host)
-    assert reset['stage']==0 and reset['total']==0 and reset['n']==35 and reset['votes']==[0,0,0]
+    assert reset['stage']==0 and reset['n']==35 and reset['votes']==[0,0,0]
+    assert reset['total']==sum(r['initialPoints'] for r in reset['comparison'])
+    assert all(r['score']==r['initialPoints'] for r in reset['comparison'])
 print('OK · 35 connexions, 175 decisions i vot final')
 for variant in (0,31):
     demo=api('demo',variant=variant)
     state=api('state',demo)
     assert state['demo'] and state['variant']==variant and len(state['comparison'])==8
     assert not state['live'] and state['me']['profile']['key']=='amina'
+    assert {r['key']:r['score'] for r in state['comparison']}=={'pau':5,'marta':4,'joan':3,'erik':3,'leila':1,'marc':1,'amina':1,'samira':0}
     for stage,index in enumerate((0,0,0,0,1),1):
         chosen=api('choose',demo,stage=stage,option=index)
         assert len(chosen['live'])==8 and all(x['result'] for x in chosen['live'])

@@ -15,7 +15,8 @@
       "barriers": [
         "El joc li aplica els criteris generals de selecció, habitatge i consulta."
       ],
-      "brief": "5 fitxes. Títol local, nòmina i un contacte al sector. El filtre llegeix el seu nom com a local."
+      "brief": "5 fitxes. Títol local, nòmina i un contacte al sector. El filtre llegeix el seu nom com a local.",
+      "initialPoints": 4
     },
     {
       "key": "amina",
@@ -31,7 +32,8 @@
       "barriers": [
         "El filtre del currículum atribueix un origen al seu nom. A el concurs laboral li poden exigir una referència addicional (racialització)."
       ],
-      "brief": "5 fitxes. Mateix títol, nòmina i contactes que la Marta. El filtre li atribueix un origen estranger pel nom."
+      "brief": "5 fitxes. Mateix títol, nòmina i contactes que la Marta. El filtre li atribueix un origen estranger pel nom.",
+      "initialPoints": 1
     },
     {
       "key": "leila",
@@ -47,7 +49,8 @@
       "barriers": [
         "El reconeixement pendent del seu títol li tanca la plaça regulada. La regla de la consulta limita el seu vot (nacionalitat)."
       ],
-      "brief": "4 fitxes. Arquitecta, estalvis i xarxa professional. Reconeixement del títol pendent."
+      "brief": "4 fitxes. Arquitecta, estalvis i xarxa professional. Reconeixement del títol pendent.",
+      "initialPoints": 1
     },
     {
       "key": "erik",
@@ -63,7 +66,8 @@
       "barriers": [
         "La regla fictícia de la consulta li impedeix votar per nacionalitat, tot i tenir diners i aval professional."
       ],
-      "brief": "4 fitxes. Enginyer, estalvis i aval d’una empresa. La regla de la consulta li impedeix votar."
+      "brief": "4 fitxes. Enginyer, estalvis i aval d’una empresa. La regla de la consulta li impedeix votar.",
+      "initialPoints": 3
     },
     {
       "key": "joan",
@@ -78,7 +82,8 @@
       "barriers": [
         "Els ingressos irregulars dificulten acreditar continuïtat laboral (classe)."
       ],
-      "brief": "3 fitxes. Experiència de magatzem, ingressos irregulars i una veïna que l’ajuda."
+      "brief": "3 fitxes. Experiència de magatzem, ingressos irregulars i una veïna que l’ajuda.",
+      "initialPoints": 3
     },
     {
       "key": "samira",
@@ -94,7 +99,8 @@
         "L’autorització de treball limita l’accés a l’oferta formal (situació administrativa).",
         "A l’audiència s’entrecreuen horari de cures, cost del suport i tracte racialitzat (interseccionalitat)."
       ],
-      "brief": "2 fitxes. Experiència de cures, xarxa veïnal i responsabilitats familiars. No té autorització de treball vigent."
+      "brief": "2 fitxes. Experiència de cures, xarxa veïnal i responsabilitats familiars. No té autorització de treball vigent.",
+      "initialPoints": 0
     },
     {
       "key": "marc",
@@ -110,7 +116,8 @@
       "barriers": [
         "Al concurs intern, l’entrevistador el rebutja pel color de pell tot i complir l’antiguitat (racisme)."
       ],
-      "brief": "5 fitxes. Experiència administrativa, ingressos acreditables i xarxa laboral. Rep tracte racialitzat pel color de pell."
+      "brief": "5 fitxes. Experiència administrativa, ingressos acreditables i xarxa laboral. Rep tracte racialitzat pel color de pell.",
+      "initialPoints": 1
     },
     {
       "key": "pau",
@@ -126,7 +133,8 @@
       "barriers": [
         "Li apliquen els requisits generals de documentació i experiència."
       ],
-      "brief": "5 fitxes. Mateix títol, experiència, horari i contactes que la Marta i l’Amina. El comitè el pressuposa disponible i apte per coordinar."
+      "brief": "5 fitxes. Mateix títol, experiència, horari i contactes que la Marta i l’Amina. El comitè el pressuposa disponible i apte per coordinar.",
+      "initialPoints": 5
     }
   ],
   "rounds": [
