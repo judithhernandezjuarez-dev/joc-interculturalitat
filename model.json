@@ -4,7 +4,7 @@
       "key": "marta",
       "name": "Marta Soler",
       "cash": 5,
-      "bio": "Nascuda a Vic, nacionalitat espanyola. Tècnica comptable, títol local i una antiga companya al sector. Pot acreditar una nòmina estable.",
+      "bio": "Dona blanca nascuda a Vic, amb nacionalitat espanyola. Té el mateix títol, antiguitat, horari disponible, nòmina i contactes que l’Amina i en Pau.",
       "card": "El seu nom es llegeix com a local en el filtre de candidatures.",
       "advantages": [
         "Té marge per triar opcions que costen fitxes (capital econòmic).",
@@ -111,6 +111,22 @@
         "Al concurs intern, l’entrevistador el rebutja pel color de pell tot i complir l’antiguitat (racisme)."
       ],
       "brief": "5 fitxes. Experiència administrativa, ingressos acreditables i xarxa laboral. Rep tracte racialitzat pel color de pell."
+    },
+    {
+      "key": "pau",
+      "name": "Pau Soler",
+      "cash": 5,
+      "bio": "Home blanc nascut a Vic, amb nacionalitat espanyola. Té el mateix títol, antiguitat, horari disponible, nòmina i contactes que la Marta i l’Amina.",
+      "card": "L’empresa interpreta el seu nom com a local i el veu com a «perfil de coordinació» sense demanar proves noves.",
+      "advantages": [
+        "Té la mateixa nòmina i estalvis que la Marta i l’Amina (capital econòmic).",
+        "Té els mateixos contactes (capital social) i el mateix títol (capital cultural).",
+        "El comitè interpreta que serà més disponible pel fet de ser home (privilegi de gènere)."
+      ],
+      "barriers": [
+        "Li apliquen els requisits generals de documentació i experiència."
+      ],
+      "brief": "5 fitxes. Mateix títol, experiència, horari i contactes que la Marta i l’Amina. El comitè el pressuposa disponible i apte per coordinar."
     }
   ],
   "rounds": [
@@ -125,11 +141,19 @@
           "effects": {
             "amina": [
               -2,
-              "El filtre associa el nom amb un origen estranger i la candidatura queda relegada."
+              "El filtre atribueix un origen estranger al seu nom. Amb la mateixa formació i experiència que la Marta i en Pau, la deixa fora de la llista curta."
             ],
             "samira": [
               -3,
               "Aquesta oferta requereix una autorització de treball vigent."
+            ],
+            "pau": [
+              0,
+              "El filtre llegeix el seu nom com a local i l’admet amb el mateix currículum que l’Amina."
+            ],
+            "marta": [
+              0,
+              "El filtre llegeix el seu nom com a local i l’admet amb el mateix currículum que l’Amina."
             ]
           },
           "risk": "Arribeu a temps a la selecció, però gasteu una fitxa i perdeu el torn remunerat.",
@@ -195,7 +219,12 @@
         }
       ],
       "question": "Quina via fareu servir per entrar al procés de selecció?",
-      "concept": "Capital social, racialització i discriminació indirecta"
+      "concept": "Capital social, racialització i discriminació indirecta",
+      "followup": [
+        "Si la Marta, l’Amina i en Pau envien el mateix currículum, quina dada canvia la primera selecció?",
+        "Quins contactes es consideren una recomanació fiable i quins queden fora?",
+        "Quina prova podríem fer per detectar discriminació pel nom en una selecció real?"
+      ]
     },
     {
       "title": "2. Acreditar experiència",
@@ -275,11 +304,16 @@
         }
       ],
       "question": "Quina prova voleu que l’oficina accepti com a evidència?",
-      "concept": "Capital cultural incorporat i institucionalitzat, i reconeixement de credencials"
+      "concept": "Capital cultural incorporat i institucionalitzat, i reconeixement de credencials",
+      "followup": [
+        "Què sap fer la Leila abans i després del reconeixement del títol? Què li deixa fer l’empresa?",
+        "Qui es pot permetre esperar mesos o pagar una traducció?",
+        "En aquesta feina, quina prova alternativa permetria comprovar la mateixa competència?"
+      ]
     },
     {
       "title": "3. Consolidar la feina · Contracte estable",
-      "story": "Després d’unes setmanes de feina temporal, l’empresa té un únic contracte estable. Podeu entrar al concurs intern, demanar un contracte de temporada o continuar amb una via provisional.",
+      "story": "Després d’unes setmanes de feina temporal, l’empresa té un únic contracte estable. Podeu entrar al concurs intern, demanar un contracte de temporada o continuar amb una via provisional. El comitè pregunta si podeu assumir l’horari. La Marta, l’Amina i en Pau han presentat exactament la mateixa disponibilitat.",
       "options": [
         {
           "label": "Presentar-vos al concurs per a l’únic contracte estable",
@@ -295,7 +329,7 @@
             ],
             "amina": [
               -2,
-              "El comitè li exigeix una referència addicional perquè li atribueix un origen estranger. És discriminació racial."
+              "El comitè li exigeix una referència local addicional perquè li atribueix un origen estranger. L’exigència la deixa fora tot i tenir el mateix historial i horari que en Pau."
             ],
             "samira": [
               -3,
@@ -304,9 +338,17 @@
             "erik": [
               1,
               "L’aval de l’empresa anterior fa que el comitè valori més la seva trajectòria."
+            ],
+            "pau": [
+              2,
+              "El comitè li atribueix disponibilitat i capacitat de coordinació perquè és un home blanc. Amb la mateixa experiència i horari, li demana menys proves que a la Marta i a l’Amina."
+            ],
+            "marta": [
+              -1,
+              "Tot i acreditar la mateixa disponibilitat que en Pau, a la Marta li demanen més garanties sobre els horaris. És un biaix de gènere en la valoració."
             ]
           },
-          "rankCriterion": "la valoració de la trajectòria i el tracte durant l’entrevista",
+          "rankCriterion": "l’experiència i la disponibilitat aparent. El comitè aplica aquest criteri amb biaixos de gènere i racialització",
           "competition": {
             "slots": 1,
             "rival": 3,
@@ -318,6 +360,9 @@
             "marc": "Racisme pel color de pell",
             "amina": "Racisme per l’origen percebut",
             "samira": "Autorització de treball"
+          },
+          "partial": {
+            "marta": "Biaix de gènere en el criteri de disponibilitat"
           }
         },
         {
@@ -374,10 +419,173 @@
         }
       ],
       "question": "Quina estabilitat laboral podeu obtenir amb el vostre historial i les vostres condicions?",
-      "concept": "Precarietat laboral, discriminació racial i interseccionalitat"
+      "concept": "Precarietat laboral, discriminació racial i interseccionalitat",
+      "followup": [
+        "La Marta i en Pau acrediten la mateixa disponibilitat. A qui li exigeixen més proves i per què?",
+        "Què perd en Marc tot i passar el requisit d’antiguitat? Qui decideix que el seu perfil «encaixa»?",
+        "Qui es pot permetre rebutjar un torn precari? Quina relació té això amb la classe social?"
+      ]
     },
     {
-      "title": "4. Consulta popular · Veu i dret a decidir",
+      "title": "4. Promoció · Responsabilitat davant la clientela",
+      "story": "Podeu optar a una promoció amb més salari. En Pau, la Marta i l’Amina han fet la mateixa formació i tenen la mateixa experiència. La direcció diu que li importa «encaixar amb la clientela».",
+      "concept": "Racisme, sexisme i capital simbòlic",
+      "question": "Com voleu que s’avaluï qui pot coordinar el servei?",
+      "followup": [
+        "Què mesura «encaixar amb la clientela» i qui defineix aquest criteri?",
+        "Quins avantatges ha rebut en Pau amb les mateixes competències?",
+        "Què canviaria si tothom hagués de fer la mateixa prova i el comitè expliqués la puntuació?"
+      ],
+      "options": [
+        {
+          "label": "Fer l’entrevista amb la direcció",
+          "cost": 1,
+          "points": 4,
+          "risk": "Podeu mostrar com coordineu l’equip. La direcció reserva un pes al seu judici sobre l’encaix.",
+          "effect": "La direcció valora la vostra experiència i us inclou a la llista curta.",
+          "status": "inside",
+          "effects": {
+            "pau": [
+              2,
+              "La direcció presenta en Pau com un perfil d’autoritat de manera immediata. No li demana cap exemple addicional."
+            ],
+            "marta": [
+              -1,
+              "La direcció li demana dues referències de lideratge que no demana a en Pau."
+            ],
+            "amina": [
+              -3,
+              "La direcció justifica el rebuig dient que la clientela espera un perfil «d’aquí». És discriminació per origen percebut."
+            ],
+            "marc": [
+              -3,
+              "La direcció posa en dubte que la clientela l’accepti pel color de pell. És discriminació racial."
+            ]
+          },
+          "blocked": {
+            "amina": "Racisme per l’origen percebut",
+            "marc": "Racisme pel color de pell"
+          },
+          "partial": {
+            "marta": "Biaix de gènere en la valoració del lideratge"
+          }
+        },
+        {
+          "label": "Demanar una prova amb casos de coordinació",
+          "cost": 2,
+          "points": 3,
+          "risk": "Gasteu dues fitxes per preparar una demostració. La direcció valora la mateixa tasca en tots els perfils.",
+          "effect": "La comissió registra el resultat de la prova. Guanyeu accés a la llista curta.",
+          "status": "inside",
+          "effects": {}
+        },
+        {
+          "label": "Demanar els criteris i impugnar el pes de l’encaix",
+          "cost": 0,
+          "points": 2,
+          "risk": "La revisió arribarà després de tancar la plaça. Us conserveu el dret a revisar la decisió.",
+          "effect": "La comissió revisarà el criteri. La plaça d’avui ja és adjudicada.",
+          "status": "partial",
+          "effects": {}
+        },
+        {
+          "label": "Demanar una segona avaluació de l’expedient",
+          "cost": 0,
+          "points": 1,
+          "risk": "L’avaluació escrita preserva el vostre expedient, però qui la fa no pot reobrir la llista curta.",
+          "effect": "Obteniu un informe. Quedeu fora de la llista curta actual.",
+          "status": "outside",
+          "effects": {}
+        }
+      ]
+    },
+    {
+      "title": "5. Retallades · Qui conserva la jornada",
+      "story": "L’empresa redueix personal i ofereix conservar la jornada a qui pugui cobrir canvis amb 24 hores d’avís. Demana disponibilitat formal i presència fora d’horari amb el mateix salari.",
+      "concept": "Classe, cures, gènere i discriminació indirecta",
+      "question": "Quina condició laboral podeu acceptar si necessiteu conservar els ingressos?",
+      "followup": [
+        "Qui pot dir que sí a un canvi de torn amb 24 hores d’avís? Amb quins recursos?",
+        "Quina necessitat real té l’empresa i quina part del criteri podria canviar?",
+        "Com se sumen o s’entrecreuen cost de les cures, autorització de treball i tracte racialitzat?"
+      ],
+      "options": [
+        {
+          "label": "Acceptar disponibilitat immediata",
+          "cost": 1,
+          "points": 4,
+          "risk": "Conserveu ingressos si podeu assumir horaris canviants. Haureu de reorganitzar la vida fora de la feina.",
+          "effect": "Conserveu la jornada, amb cost en temps i previsibilitat.",
+          "status": "inside",
+          "effects": {
+            "samira": [
+              -2,
+              "L’empresa requereix l’autorització de treball per formalitzar la continuïtat. Les cures i el cost de cobrir-les també limiten les alternatives."
+            ]
+          },
+          "blocked": {
+            "samira": "Autorització de treball i dificultat per assumir les cures"
+          }
+        },
+        {
+          "label": "Negociar un calendari amb dues setmanes d’antelació",
+          "cost": 2,
+          "points": 3,
+          "risk": "Proposeu un horari verificable i pagueu el suport necessari durant la negociació.",
+          "effect": "Acordeu una jornada més curta amb torns previsibles.",
+          "status": "partial",
+          "effects": {
+            "samira": [
+              -2,
+              "L’empresa requereix l’autorització de treball per formalitzar la continuïtat. Les cures i el cost de cobrir-les també limiten les alternatives."
+            ]
+          },
+          "blocked": {
+            "samira": "Autorització de treball i dificultat per assumir les cures"
+          }
+        },
+        {
+          "label": "Demanar permuta de torns entre companys",
+          "cost": 0,
+          "points": 2,
+          "risk": "Depeneu del suport de companyes i companys. L’empresa encara ha d’acceptar el canvi.",
+          "effect": "La xarxa us cobreix algunes hores; la jornada completa continua pendent.",
+          "status": "partial",
+          "effects": {
+            "joan": [
+              1,
+              "La cooperativa de companys us ajuda a cobrir diversos torns."
+            ],
+            "samira": [
+              -2,
+              "L’empresa requereix l’autorització de treball per formalitzar la continuïtat. Les cures i el cost de cobrir-les també limiten les alternatives."
+            ]
+          },
+          "blocked": {
+            "samira": "Autorització de treball i dificultat per assumir les cures"
+          }
+        },
+        {
+          "label": "Demanar per escrit el criteri de les retallades i recórrer",
+          "cost": 0,
+          "points": 1,
+          "risk": "Podeu documentar el cost desigual del criteri. El recurs no recupera ingressos immediats.",
+          "effect": "El recurs queda registrat. De moment heu perdut la continuïtat d’hores.",
+          "status": "outside",
+          "effects": {
+            "samira": [
+              -2,
+              "L’empresa requereix l’autorització de treball per formalitzar la continuïtat. Les cures i el cost de cobrir-les també limiten les alternatives."
+            ]
+          },
+          "blocked": {
+            "samira": "Autorització de treball i dificultat per assumir les cures"
+          }
+        }
+      ]
+    },
+    {
+      "title": "6. Consulta popular · Veu i dret a decidir",
       "story": "La consulta es tanca avui i només podeu fer una intervenció. Votar exigeix la nacionalitat que fixa aquest reglament fictici. L’audiència coincideix amb l’horari de cures i l’última hora de feina. Els canals escrits tampoc donen la mateixa veu.",
       "options": [
         {
@@ -461,7 +669,12 @@
         }
       ],
       "question": "Qui podrà parlar en nom vostre i amb quin poder de decisió?",
-      "concept": "Representació, nacionalitat i interseccionalitat"
+      "concept": "Representació, nacionalitat i interseccionalitat",
+      "followup": [
+        "Qui pot votar segons el reglament fictici i qui té només una via de consulta?",
+        "Quina diferència hi ha entre constar a l’acta i poder respondre abans que es decideixi?",
+        "Quina política canviaria els recursos, quina el tracte i quina el dret a participar?"
+      ]
     }
   ],
   "policies": [
@@ -509,11 +722,19 @@
           "effects": {
             "amina": [
               -2,
-              "El filtre associa el nom amb un origen estranger i relega la candidatura."
+              "El filtre atribueix un origen estranger al seu nom. Amb la mateixa formació i experiència que la Marta i en Pau, la deixa fora de la llista curta."
             ],
             "samira": [
               -3,
               "El torn exigeix una autorització de treball en vigor."
+            ],
+            "pau": [
+              0,
+              "El filtre llegeix el seu nom com a local i l’admet amb el mateix currículum que l’Amina."
+            ],
+            "marta": [
+              0,
+              "El filtre llegeix el seu nom com a local i l’admet amb el mateix currículum que l’Amina."
             ]
           },
           "status": "inside",
@@ -568,7 +789,12 @@
         }
       ],
       "question": "Com fareu arribar la vostra candidatura?",
-      "concept": "Capital social, racialització i discriminació indirecta"
+      "concept": "Capital social, racialització i discriminació indirecta",
+      "followup": [
+        "Si la Marta, l’Amina i en Pau envien el mateix currículum, quina dada canvia la primera selecció?",
+        "Quins contactes es consideren una recomanació fiable i quins queden fora?",
+        "Quina prova podríem fer per detectar discriminació pel nom en una selecció real?"
+      ]
     },
     {
       "title": "2. Acreditar experiència · La prova de taller",
@@ -639,11 +865,16 @@
         }
       ],
       "question": "Amb quina evidència voleu demostrar la vostra competència?",
-      "concept": "Capital cultural incorporat i institucionalitzat, i reconeixement de credencials"
+      "concept": "Capital cultural incorporat i institucionalitzat, i reconeixement de credencials",
+      "followup": [
+        "Què sap fer la Leila abans i després del reconeixement del títol? Què li deixa fer l’empresa?",
+        "Qui es pot permetre esperar mesos o pagar una traducció?",
+        "En aquesta feina, quina prova alternativa permetria comprovar la mateixa competència?"
+      ]
     },
     {
       "title": "3. Consolidar la feina · Torn estable",
-      "story": "Al centre logístic queda un torn fix de matí. Podeu optar a aquest torn, negociar un repartiment de jornada, acceptar un torn variable o cobrir només una substitució.",
+      "story": "Al centre logístic queda un torn fix de matí. Podeu optar a aquest torn, negociar un repartiment de jornada, acceptar un torn variable o cobrir només una substitució. El comitè pregunta si podeu assumir l’horari. La Marta, l’Amina i en Pau han presentat exactament la mateixa disponibilitat.",
       "options": [
         {
           "label": "Demanar l’únic torn fix de matí",
@@ -659,7 +890,7 @@
             ],
             "amina": [
               -2,
-              "El comitè li exigeix una referència addicional perquè li atribueix un origen estranger. És discriminació racial."
+              "El comitè li exigeix una referència local addicional perquè li atribueix un origen estranger. L’exigència la deixa fora tot i tenir el mateix historial i horari que en Pau."
             ],
             "samira": [
               -3,
@@ -668,9 +899,17 @@
             "erik": [
               1,
               "L’aval de l’empresa anterior fa que el comitè valori més la seva trajectòria."
+            ],
+            "pau": [
+              2,
+              "El comitè li atribueix disponibilitat i capacitat de coordinació perquè és un home blanc. Amb la mateixa experiència i horari, li demana menys proves que a la Marta i a l’Amina."
+            ],
+            "marta": [
+              -1,
+              "Tot i acreditar la mateixa disponibilitat que en Pau, a la Marta li demanen més garanties sobre els horaris. És un biaix de gènere en la valoració."
             ]
           },
-          "rankCriterion": "la disponibilitat que l’empresa valora a l’entrevista",
+          "rankCriterion": "l’experiència i la disponibilitat aparent. El comitè aplica aquest criteri amb biaixos de gènere i racialització",
           "competition": {
             "slots": 1,
             "rival": 3,
@@ -682,6 +921,9 @@
             "marc": "Racisme pel color de pell",
             "amina": "Racisme per l’origen percebut",
             "samira": "Autorització de treball"
+          },
+          "partial": {
+            "marta": "Biaix de gènere en el criteri de disponibilitat"
           }
         },
         {
@@ -738,10 +980,173 @@
         }
       ],
       "question": "Quin torn podeu sostenir amb els vostres horaris i ingressos?",
-      "concept": "Precarietat laboral, discriminació racial i interseccionalitat"
+      "concept": "Precarietat laboral, discriminació racial i interseccionalitat",
+      "followup": [
+        "La Marta i en Pau acrediten la mateixa disponibilitat. A qui li exigeixen més proves i per què?",
+        "Què perd en Marc tot i passar el requisit d’antiguitat? Qui decideix que el seu perfil «encaixa»?",
+        "Qui es pot permetre rebutjar un torn precari? Quina relació té això amb la classe social?"
+      ]
     },
     {
-      "title": "4. Consulta popular · Pressupost de proximitat",
+      "title": "4. Promoció · Coordinació de la recepció",
+      "story": "Podeu optar a una promoció amb més salari. En Pau, la Marta i l’Amina han fet la mateixa formació i tenen la mateixa experiència. La direcció diu que li importa «encaixar amb la clientela».",
+      "concept": "Racisme, sexisme i capital simbòlic",
+      "question": "Com voleu que s’avaluï qui pot coordinar el servei?",
+      "followup": [
+        "Què mesura «encaixar amb la clientela» i qui defineix aquest criteri?",
+        "Quins avantatges ha rebut en Pau amb les mateixes competències?",
+        "Què canviaria si tothom hagués de fer la mateixa prova i el comitè expliqués la puntuació?"
+      ],
+      "options": [
+        {
+          "label": "Presentar-vos a una jornada oberta a la clientela",
+          "cost": 1,
+          "points": 4,
+          "risk": "Podeu mostrar com coordineu l’equip. La direcció reserva un pes al seu judici sobre l’encaix.",
+          "effect": "La direcció valora la vostra experiència i us inclou a la llista curta.",
+          "status": "inside",
+          "effects": {
+            "pau": [
+              2,
+              "La direcció presenta en Pau com un perfil d’autoritat de manera immediata. No li demana cap exemple addicional."
+            ],
+            "marta": [
+              -1,
+              "La direcció li demana dues referències de lideratge que no demana a en Pau."
+            ],
+            "amina": [
+              -3,
+              "La direcció justifica el rebuig dient que la clientela espera un perfil «d’aquí». És discriminació per origen percebut."
+            ],
+            "marc": [
+              -3,
+              "La direcció posa en dubte que la clientela l’accepti pel color de pell. És discriminació racial."
+            ]
+          },
+          "blocked": {
+            "amina": "Racisme per l’origen percebut",
+            "marc": "Racisme pel color de pell"
+          },
+          "partial": {
+            "marta": "Biaix de gènere en la valoració del lideratge"
+          }
+        },
+        {
+          "label": "Aportar una valoració escrita amb criteris pactats",
+          "cost": 2,
+          "points": 3,
+          "risk": "Gasteu dues fitxes per preparar una demostració. La direcció valora la mateixa tasca en tots els perfils.",
+          "effect": "La comissió registra el resultat de la prova. Guanyeu accés a la llista curta.",
+          "status": "inside",
+          "effects": {}
+        },
+        {
+          "label": "Demanar els criteris i impugnar el pes de l’encaix",
+          "cost": 0,
+          "points": 2,
+          "risk": "La revisió arribarà després de tancar la plaça. Us conserveu el dret a revisar la decisió.",
+          "effect": "La comissió revisarà el criteri. La plaça d’avui ja és adjudicada.",
+          "status": "partial",
+          "effects": {}
+        },
+        {
+          "label": "Demanar una segona avaluació de l’expedient",
+          "cost": 0,
+          "points": 1,
+          "risk": "L’avaluació escrita preserva el vostre expedient, però qui la fa no pot reobrir la llista curta.",
+          "effect": "Obteniu un informe. Quedeu fora de la llista curta actual.",
+          "status": "outside",
+          "effects": {}
+        }
+      ]
+    },
+    {
+      "title": "5. Retallades · Canvi de torn obligatori",
+      "story": "L’empresa redueix personal i ofereix conservar la jornada a qui pugui cobrir canvis amb 24 hores d’avís. Demana disponibilitat formal i presència fora d’horari amb el mateix salari.",
+      "concept": "Classe, cures, gènere i discriminació indirecta",
+      "question": "Quina condició laboral podeu acceptar si necessiteu conservar els ingressos?",
+      "followup": [
+        "Qui pot dir que sí a un canvi de torn amb 24 hores d’avís? Amb quins recursos?",
+        "Quina necessitat real té l’empresa i quina part del criteri podria canviar?",
+        "Com se sumen o s’entrecreuen cost de les cures, autorització de treball i tracte racialitzat?"
+      ],
+      "options": [
+        {
+          "label": "Acceptar l’horari de nit",
+          "cost": 1,
+          "points": 4,
+          "risk": "Conserveu ingressos si podeu assumir horaris canviants. Haureu de reorganitzar la vida fora de la feina.",
+          "effect": "Conserveu la jornada, amb cost en temps i previsibilitat.",
+          "status": "inside",
+          "effects": {
+            "samira": [
+              -2,
+              "L’empresa requereix l’autorització de treball per formalitzar la continuïtat. Les cures i el cost de cobrir-les també limiten les alternatives."
+            ]
+          },
+          "blocked": {
+            "samira": "Autorització de treball i dificultat per assumir les cures"
+          }
+        },
+        {
+          "label": "Negociar un calendari amb dues setmanes d’antelació",
+          "cost": 2,
+          "points": 3,
+          "risk": "Proposeu un horari verificable i pagueu el suport necessari durant la negociació.",
+          "effect": "Acordeu una jornada més curta amb torns previsibles.",
+          "status": "partial",
+          "effects": {
+            "samira": [
+              -2,
+              "L’empresa requereix l’autorització de treball per formalitzar la continuïtat. Les cures i el cost de cobrir-les també limiten les alternatives."
+            ]
+          },
+          "blocked": {
+            "samira": "Autorització de treball i dificultat per assumir les cures"
+          }
+        },
+        {
+          "label": "Proposar una borsa voluntària de caps de setmana",
+          "cost": 0,
+          "points": 2,
+          "risk": "Depeneu del suport de companyes i companys. L’empresa encara ha d’acceptar el canvi.",
+          "effect": "La xarxa us cobreix algunes hores; la jornada completa continua pendent.",
+          "status": "partial",
+          "effects": {
+            "joan": [
+              1,
+              "La cooperativa de companys us ajuda a cobrir diversos torns."
+            ],
+            "samira": [
+              -2,
+              "L’empresa requereix l’autorització de treball per formalitzar la continuïtat. Les cures i el cost de cobrir-les també limiten les alternatives."
+            ]
+          },
+          "blocked": {
+            "samira": "Autorització de treball i dificultat per assumir les cures"
+          }
+        },
+        {
+          "label": "Demanar per escrit el criteri de les retallades i recórrer",
+          "cost": 0,
+          "points": 1,
+          "risk": "Podeu documentar el cost desigual del criteri. El recurs no recupera ingressos immediats.",
+          "effect": "El recurs queda registrat. De moment heu perdut la continuïtat d’hores.",
+          "status": "outside",
+          "effects": {
+            "samira": [
+              -2,
+              "L’empresa requereix l’autorització de treball per formalitzar la continuïtat. Les cures i el cost de cobrir-les també limiten les alternatives."
+            ]
+          },
+          "blocked": {
+            "samira": "Autorització de treball i dificultat per assumir les cures"
+          }
+        }
+      ]
+    },
+    {
+      "title": "6. Consulta popular · Pressupost de proximitat",
       "story": "La junta reparteix una partida de pressupost en una sola sessió. Podeu defensar una proposta a la mesa, votar si el reglament fictici us ho permet, signar una esmena conjunta o gravar un testimoni.",
       "options": [
         {
@@ -821,7 +1226,12 @@
         }
       ],
       "question": "Quina capacitat de decisió o d’intervenció voleu conservar?",
-      "concept": "Representació, nacionalitat i interseccionalitat"
+      "concept": "Representació, nacionalitat i interseccionalitat",
+      "followup": [
+        "Qui pot votar segons el reglament fictici i qui té només una via de consulta?",
+        "Quina diferència hi ha entre constar a l’acta i poder respondre abans que es decideixi?",
+        "Quina política canviaria els recursos, quina el tracte i quina el dret a participar?"
+      ]
     }
   ]
 }
