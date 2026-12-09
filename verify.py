@@ -72,6 +72,12 @@ for stage,option in enumerate((0,2,0,2),1):
     if stage in (1,3):
         got=[r for r in view['comparison'] if r['history'][str(stage)].get('competition')=='Adjudicada']
         assert len(got)==1
+a=next(r for r in view['comparison'] if r['key']=='amina')
+assert a['history']['1']['status']=='outside' and 'Racisme' in a['history']['1']['factor']
+assert a['history']['3']['status']=='outside' and a['history']['3']['selected']
+marc=next(r for r in view['comparison'] if r['key']=='marc')
+if marc['history']['3']['option']==0:
+    assert marc['history']['3']['status']=='outside' and 'color de pell' in marc['history']['3']['factor']
 assert 'error' not in api('vote',demo,option=0)
 assert api('demo-next',demo,stage=5)['stage']==6
 host=api('create',variant=0)

@@ -8,10 +8,10 @@
 const app=document.getElementById('app'), msg=document.getElementById('msg');
 const demo=location.pathname==='/demo', host=location.pathname==='/docent', offline=location.protocol==='file:' || window.SOLO;
 const key=demo?'modelBDemo':host?'modelBHost':'modelBPlayer';
-let credentials=offline?null:JSON.parse(sessionStorage.getItem(key)||'null'), state, model, busy=false, refreshing=false, revision=0, latest='', reviewedStage=1, lastDrawnStage;
+let credentials=offline?null:JSON.parse(sessionStorage.getItem(key)||'null'), state, model, busy=false, refreshing=false, revision=0, latest='', reviewedStage=0, lastDrawnStage;
 const labels=['Sala d’espera','Ronda 1','Ronda 2','Ronda 3','Ronda 4','Votació','Resultats'];
 function btn(text,fn,disabled=false){return '<button type="button" '+(disabled?'disabled ':'')+'onclick="'+fn+'">'+text+'</button>'}
-function remember(result){reviewedStage=1; credentials=result; sessionStorage.setItem(key,JSON.stringify(result));}
+function remember(result){reviewedStage=0; credentials=result; sessionStorage.setItem(key,JSON.stringify(result));}
 async function request(action,extra={}) {
  const res=await fetch('/api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...credentials,action,...extra})});
  const data=await res.json(); if(!res.ok) throw Error(data.error); return data;
@@ -26,18 +26,43 @@ async function gameAction(action,extra={}) {
   render();
  }catch(e){msg.textContent=e.message;}finally{busy=false;}
 }
-function exitRoom(){reviewedStage=1;revision++;sessionStorage.removeItem(key);credentials=null;state=null;latest='';msg.textContent='';render();}
+function exitRoom(){reviewedStage=0;revision++;sessionStorage.removeItem(key);credentials=null;state=null;latest='';msg.textContent='';render();}
 function join(event){event.preventDefault();gameAction('join',{code:document.getElementById('code').value.trim().toUpperCase()});}
 function list(items){return '<ul>'+items.map(x=>'<li>'+x+'</li>').join('')+'</ul>'}
 function resources(p){return '<h4>Privilegis i recursos</h4>'+list(p.advantages)+'<h4>Barreres</h4>'+list(p.barriers)}
 function card(p){const photo=window.PORTRAITS?.[p.key];return '<article>'+(photo?'<img class="portrait" alt="Retrat fictici de '+p.name+'" src="'+photo+'">':'')+'<h3>El vostre personatge · '+p.name+'</h3><p>'+p.bio+'</p>'+resources(p)+'</article>'}
 function delta(n,unit){return n===0?'mateixos '+unit:(n>0?'+':'−')+Math.abs(n)+' '+unit}
 function rounds(){return model.rounds.map((r,i)=>(state?.variant & (1<<i))?model.alternatives[i]:r);}
+function reviewProfiles(){reviewedStage=0;render();window.scrollTo(0,0);}
 function reviewNext(){reviewedStage=state.stage;render();window.scrollTo(0,0);}
+const statusLabel={inside:'Dins',partial:'Accés parcial',outside:'Fora'};
+function resolution(stage){
+ const rows=state.comparison||[], round=rounds()[stage-1];
+ const selected=round.options.map((o,i)=>{
+  if(!o.competition)return '';
+  const attempts=rows.map(r=>r.history[stage]).filter(v=>v?.option===i);
+  const winner=attempts[0]?.selected;
+  return '<p><strong>'+o.competition.opportunity[0].toUpperCase()+o.competition.opportunity.slice(1)+'</strong> · '+(winner?'S’adjudica a '+winner+'.':attempts.length?'Cap candidatura admesa.':'Cap equip hi ha optat.')+'</p>';
+ }).join('');
+ const counts=Object.entries(statusLabel).map(([id,label])=>{
+  const matching=rows.filter(r=>r.history[stage]?.status===id);
+  return matching.length?'<p><strong>'+label+' ('+matching.length+').</strong> '+matching.map(r=>'Equip '+r.id+' · '+r.name).join(' · ')+'</p>':'';
+ }).join('');
+ return '<section class="conclusion"><h3>Com es resol aquesta ronda?</h3><p>'+round.title+'</p>'+selected+(counts||'<p>Cap equip hi ha registrat una decisió.</p>')+'</section>';
+}
+function roster(){
+ const rows=state.comparison||[];
+ if(offline||!rows.length)return '';
+ return '<section id="perfils"><h2>Amb qui competiu?</h2><p>Perfils dels equips que han entrat a la partida.</p><div class="grid">'+rows.map(r=>{
+  const p=model.profiles.find(p=>p.key===r.key), portrait=window.PORTRAITS?.[p.key];
+  return '<article>'+(portrait?'<img class="portrait" src="'+portrait+'" alt="">':'')+
+    '<h3>Equip '+r.id+' · '+r.name+'</h3><p>'+p.brief+'</p></article>';
+ }).join('')+'</div></section>';
+}
 function reviewRound(me){
  const closed=rounds()[state.stage-2];
  const next=state.stage===5?'Anar a votar':'Continuar a la ronda '+state.stage;
- return '<section><h2>Què ha passat a la ronda '+(state.stage-1)+'?</h2><p>'+closed.title+' · '+closed.concept+'</p><p>Mireu quina decisió ha pres cada equip i com ha canviat la seva situació.</p></section>'+comparison(me)+
+ return '<section><h2>Què ha passat a la ronda '+(state.stage-1)+'?</h2><p>'+closed.title+' · '+closed.concept+'</p><p>Mireu quina decisió ha pres cada equip i com ha canviat la seva situació.</p></section>'+resolution(state.stage-1)+comparison(me)+
  '<section class="next-round">'+btn(next,'reviewNext()')+'</section>';
 }
 function comparison(me){
@@ -50,7 +75,7 @@ function comparison(me){
  return '<section id="comparacio" class="comparison"><h2>'+(final?'Com ha acabat cada equip':last>=1?'Resultat de cada equip':'Compareu els equips')+'</h2><p>'+(last<1?'Vegeu amb quantes fitxes comença cadascú.':'Vegeu què ha passat en les rondes tancades. Les respostes de la ronda oberta apareixeran quan es tanqui.')+'</p><div class="grid">'+rows.map(r=>{
   const p=model.profiles.find(p=>p.key===r.key),v=r.history[last], own=mine?.id===r.id;
   const relative=mine&&!own?'<p class="tag">Respecte a vosaltres · '+delta(pointOf(r)-pointOf(mine),'punts')+' · '+delta(r.cash-mine.cash,'fitxes')+'</p>':'';
-  const recent=v?'<p><strong>Ha triat:</strong> '+rounds()[last-1].options[v.option].label+'</p><p><strong>Què li ha passat:</strong> '+v.why+' <strong>'+ (v.points>0?'+':'')+v.points+' punts.</strong></p>':last>=1?'<p>Sense decisió registrada a la darrera ronda tancada.</p>':'';
+  const recent=v?'<p class="tag"><strong>'+statusLabel[v.status]+'</strong>'+(v.factor?' · '+v.factor:'')+'</p><p><strong>Ha triat:</strong> '+rounds()[last-1].options[v.option].label+'</p><p><strong>Què li ha passat:</strong> '+v.why+' <strong>'+ (v.points>0?'+':'')+v.points+' punts.</strong></p>':last>=1?'<p>Sense decisió registrada a la darrera ronda tancada.</p>':'';
   return '<article class="'+(own?'mine':'')+'"><h3>Equip '+r.id+' · '+r.name+(own?' · El vostre equip':'')+'</h3><p><strong>'+pointOf(r)+' punts · '+r.cash+' fitxes disponibles</strong><br>'+r.initial+' fitxes inicials'+(final?' · Polítiques +'+r.bonus+' punts':'')+'</p>'+relative+recent+'<details data-team="'+r.id+'"><summary>Privilegis, barreres i decisions</summary>'+resources(p)+Object.entries(r.history).filter(([i])=>Number(i)!==last).map(([i,v])=>'<p><strong>'+rounds()[i-1].title+'</strong><br>'+rounds()[i-1].options[v.option].label+' · '+v.points+' punts. '+v.why+'</p>').join('')+'</details></article>';
  }).join('')+'</div></section>';
 }
@@ -59,7 +84,19 @@ function conclusion(){
  const scores=rows.map(r=>r.score+r.bonus);
  const spread=scores.length>1?'Entre els equips hi ha '+(Math.max(...scores)-Math.min(...scores))+' punts de diferència. ':'';
  const policy=state.winner===null?'Cap política s’ha aprovat. Quina barrera resoldríeu primer?':model.policies[state.winner].axis+' · '+model.policies[state.winner].impact+' Quina barrera continua oberta?';
- return '<section class="conclusion"><h2>Què ens mostra la partida?</h2><p>'+spread+'Els resultats reflecteixen les decisions, els recursos i el tracte de les institucions. Mireu qui ha pogut convertir les fitxes, els contactes o la formació en una oportunitat concreta.</p><p><strong>Mateixos recursos, tracte diferent.</strong> La Marta i l’Amina tenen el mateix pressupost, títol i contactes. Si totes dues envien el currículum directament, la Marta rep 3 punts i l’Amina 1 pel filtre del nom.</p><p><strong>Barreres que s’entrecreuen.</strong> A l’audiència, la Samira troba dificultats per compatibilitzar l’horari amb les cures, pagar suport i ser escoltada. Què resoldríeu canviant només l’horari?</p><p><strong>Competència per recursos escassos.</strong> Una entrevista o un pis es poden adjudicar a una altra candidatura. Els criteris de l’empresa o l’agència determinen quins recursos es valoren abans del desempat.</p><p><strong>Després del vot.</strong> '+policy+'</p><p class="hint">Les puntuacions són una simulació pedagògica.</p></section>';
+ const sorted=rows.slice().sort((a,b)=>(b.score+b.bonus)-(a.score+a.bonus));
+ const score=r=>r.score+r.bonus;
+ const ends=(edge,label)=>edge?'<p><strong>'+label+' · '+score(edge)+' punts.</strong> '+sorted.filter(r=>score(r)===score(edge)).map(r=>r.name).join(', ')+'</p>':'';
+ const recap=rounds().map((r,i)=>{
+  const affected=rows.flatMap(row=>{const v=row.history[i+1];return v?.factor?['<li><strong>'+row.name+' · '+statusLabel[v.status]+' · '+v.factor+'.</strong> '+v.why+'</li>']:[];});
+  return resolution(i+1)+(affected.length?'<h4>'+r.title+' · Barreres observades</h4><ul>'+affected.join('')+'</ul>':'');
+ }).join('');
+ return '<section class="conclusion"><h2>Què ens mostra la partida?</h2>'+ends(sorted[0],'Puntuació més alta')+(sorted.length>1&&score(sorted[0])!==score(sorted.at(-1))?ends(sorted.at(-1),'Puntuació més baixa'):'')+
+ '<p>'+spread+'Els punts reflecteixen quines portes s’han obert o tancat a cada personatge.</p>'+
+ '<h3>On apareix el racisme?</h3><p>La Marta i l’Amina tenen el mateix pressupost, títol i contactes. Amb el nom visible, el filtre dona 3 punts a la Marta i 1 a l’Amina perquè li atribueix un origen estranger. Si algun equip ho ha triat, el resultat consta a sota. El concurs laboral també permet veure si es descarta en Marc pel color de pell o si s’exigeixen proves addicionals a l’Amina.</p>'+
+ '<p><strong>Després del vot.</strong> '+policy+'</p><p class="hint">Les puntuacions són una simulació pedagògica.</p></section>'+
+ (rows.length?'<section><h2>Qui ha quedat dins i fora a cada ronda?</h2>'+recap+'</section>':'');
+
 }
 function policies(me){return '<div class="choices">'+model.policies.map((p,i)=>btn(p.axis+' · '+p.label,offline?'soloVote('+i+')':"gameAction('vote',{option:"+i+"})",me.vote!==null)).join('')+'</div>'}
 function round(me){
@@ -70,20 +107,22 @@ function round(me){
   const missing=o.cost-me.cash;
   const action=offline?'soloChoose('+i+')':"gameAction('choose',{stage:"+state.stage+",option:"+i+"})";
   const price=o.cost?o.cost+' fitxes':'Sense cost en fitxes';
-  return '<button class="decision" type="button" '+(missing>0?'disabled ':'')+'onclick="'+action+'"><strong>'+o.label+'</strong> · '+price+'<small>'+o.risk+(o.competition&&!offline?' Si ningú més hi opta, hi haurà una candidatura simulada externa.':'')+'</small>'+(missing>0?'<small>No disponible · us falten '+missing+' fitxes</small>':'')+'</button>';
+  return '<button class="decision" type="button" '+(missing>0?'disabled ':'')+'onclick="'+action+'"><strong>'+o.label+'</strong> · '+price+'<small>'+o.risk+'</small>'+(missing>0?'<small>No disponible · us falten '+missing+' fitxes</small>':'')+'</button>';
  }).join('')+'</div>';
 }
 function player(){
  const me=state.me, final=state.stage===6, tally=final&&!offline?'<p>'+model.policies.map((p,i)=>p.axis+' '+state.votes[i]).join(' · ')+'</p>':'';
- if(!offline&&state.stage<=1)reviewedStage=1;
+ if(!offline&&state.stage===0)reviewedStage=0;
+ if(!offline&&state.stage===1&&reviewedStage===0)return roster()+'<section class="next-round">'+btn('Veure la primera pregunta','reviewNext()')+'</section>';
  if(!offline&&state.stage>=2&&state.stage<=5&&reviewedStage<state.stage)return reviewRound(me);
  let body=(demo?'<p class="tag">Simulació · Vós i sis equips ficticis</p>':'')+'<p class="stats">Fitxes '+me.cash+' · Punts '+(me.score+state.bonus)+'</p>';
  if(state.stage===0) body+='<h2>Sala d’espera</h2><p>La docent obrirà la primera ronda.</p>';
  if(!offline&&state.comparison.length>1)body+='<p><a href="#comparacio">Veure què els passa als altres equips</a></p>';
  if(state.stage>=1&&state.stage<=4) body+=round(me);
+ if(!offline&&state.stage===1)body+='<p>'+btn('Tornar a veure els perfils','reviewProfiles()')+'</p>';
  if(state.stage===5)body+='<h2>Voteu una política</h2><p>Trieu quina barrera voleu reduir. Cada equip té un vot.</p>'+(me.vote===null?policies(me):(demo?btn('Veure els resultats','demoNext()'):'<p>Vot registrat. Espereu els resultats.</p>'));
  if(final)body+='<h2>Resultats</h2>'+tally+'<p>'+(state.winner===null?'Cap política aprovada.':model.policies[state.winner].impact)+'</p><p>Punts de les decisions '+me.score+' · Canvi per la política +'+state.bonus+(offline?'':' · Total de la sala '+state.total)+'</p>'+Object.entries(me.history).map(([i,v])=>'<p><strong>'+rounds()[i-1].title+'</strong> · '+v.points+' punts. '+v.why+'</p>').join('')+(offline?btn('Tornar a jugar','startSolo()'):'<p>La docent pot obrir una partida nova amb els mateixos equips.</p>');
- return final&&!offline?comparison(me)+'<section>'+body+'</section>'+conclusion()+card(me.profile):'<section>'+body+'</section>'+(final?conclusion():'')+card(me.profile)+comparison(me);
+ return final&&!offline?comparison(me)+'<section>'+body+'</section>'+conclusion()+card(me.profile):'<section>'+body+'</section>'+(final?conclusion():'')+(state.stage===0?roster():'')+card(me.profile)+(state.stage>=1?comparison(me):'');
 }
 function teacher(){
  const s=state;
@@ -93,9 +132,9 @@ function teacher(){
  if(s.stage>=5)html+=model.policies.map((p,i)=>'<p>'+p.axis+' · '+s.votes[i]+' vots</p>').join('');
  if(s.stage===6)html+='<p><strong>'+(s.winner===null?'Sense majoria única.':model.policies[s.winner].impact)+'</strong></p>';
  if(s.stage===6)return html+'</section>'+conclusion()+comparison(null);
- if(s.stage>=2)return html+'</section>'+comparison(null);
- html+='</section><div class="grid">'+s.rows.map(r=>'<article><h3>Equip '+r.id+' · '+r.name+'</h3><p>'+r.cash+' fitxes · '+(r.score+r.bonus)+' punts</p>'+Object.entries(r.history).map(([i,v])=>'<p class="hint">'+rounds()[i-1].title+' · '+rounds()[i-1].options[v.option].label+' · '+v.points+' punts</p>').join('')+'</article>').join('')+'</div>';
- return html;
+ if(s.stage>=2)return html+'</section>'+resolution(s.stage-1)+comparison(null);
+ if(s.stage<=1)return html+'</section>'+roster();
+
 }
 function advance(){if(state.stage>=1&&state.done<state.n&&!confirm('Queden respostes pendents. Voleu tancar la fase?'))return;gameAction('next',{stage:state.stage});}
 function resetRoom(){if(confirm('Voleu reiniciar les puntuacions i repartir de nou els personatges?'))gameAction('reset');}
@@ -115,7 +154,7 @@ function render(){
 }
 function demoNext(){gameAction('demo-next',{stage:state.stage});}
 function startSolo(){const p=model.profiles[Math.floor(Math.random()*model.profiles.length)];state={stage:1,variant:Math.floor(Math.random()*16),me:{profile:p,cash:p.cash,score:0,history:{},vote:null},winner:null,bonus:0};render();}
-function soloChoose(i){const me=state.me,o=rounds()[state.stage-1].options[i];if(me.history[state.stage]||o.cost>me.cash)return;const [delta,why]=o.effects[me.profile.key]||[0,o.effect];const points=o.points+delta;me.cash+=(o.gain||0)-o.cost;me.score+=points;me.history[state.stage]={option:i,points,why};render();}
+function soloChoose(i){const me=state.me,o=rounds()[state.stage-1].options[i];if(me.history[state.stage]||o.cost>me.cash)return;const [delta,why]=o.effects[me.profile.key]||[0,o.effect];const points=o.points+delta;me.cash+=(o.gain||0)-o.cost;me.score+=points;me.history[state.stage]={option:i,points,why,status:o.blocked?.[me.profile.key]?'outside':o.partial?.[me.profile.key]?'partial':o.status};render();}
 function soloNext(){state.stage++;render();}
 function soloVote(i){state.me.vote=i;state.winner=i;state.bonus=model.policies[i].targets.includes(state.me.profile.key)?2:0;state.stage=6;render();}
 async function refresh(){if(busy||refreshing||!credentials)return;const version=revision;refreshing=true;try{const updated=await request('state');if(version===revision){state=updated;render();}}catch(e){if(version===revision)msg.textContent=e.message;}finally{refreshing=false;}}

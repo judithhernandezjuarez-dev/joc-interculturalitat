@@ -33,24 +33,39 @@ def resolve_competition(room, stage):
                   if stage in p['history'] and p['history'][stage]['option']==option]
         if not entrants:
             continue
-        ranked=entrants.copy()
+        ranked=[(p, result) for p,result in entrants if not result.get('blocked')]
         simulated=len(entrants)<2
         if simulated:
             ranked.append((None, {'points':rules['rival']}))
         random.shuffle(ranked)
         ranked.sort(key=lambda pair: pair[1]['points'],reverse=True)
-        for rank, (player, result) in enumerate(ranked):
-            if player is None:
+        winner, best=ranked[0] if ranked else (None,None)
+        selected=('Equip '+str(winner['id'])+' · '+winner['profile']['name'] if winner
+                  else 'Una candidatura simulada externa' if best else None)
+        winning_points=best['points'] if best else None
+        first_place_tie=len(ranked)>1 and winning_points==ranked[1][1]['points']
+        for player, result in entrants:
+            won=player is winner
+            result['status']='inside' if won else 'outside'
+            result['competition']='Adjudicada' if won else 'No adjudicada'
+            result['selected']=selected
+            if result.get('blocked'):
+                if simulated: result['why']+=' Hi ha participat una candidatura simulada externa, sense equip.'
                 continue
-            won=rank<rules['slots']
-            if not won:
+            if won:
+                tied=first_place_tie
+                reason='Ha guanyat el sorteig de desempat.' if tied else ('El comitè ha prioritzat '+choice['rankCriterion']+'.')
+                result['why']+=' '+rules['won']+' '+reason
+            else:
+                tied=winning_points==result['points']
+                reason='El sorteig de desempat afavoreix una altra candidatura.' if tied else ('L’altra candidatura s’ha valorat millor segons '+choice['rankCriterion']+'.')
                 penalty=min(2,max(0,result['points']))
                 player['score']-=penalty
                 result['points']-=penalty
-            result['why']+=' '+(rules['won'] if won else rules['lost'])
+                result['why']+=' '+rules['lost']+' '+reason
             if simulated:
                 result['why']+=' Hi ha participat una candidatura simulada externa, sense equip.'
-            result['competition']='Adjudicada' if won else 'No adjudicada'
+
 
 
 def advance_demo(room, code, token, stage):
@@ -145,7 +160,14 @@ def act(data):
         points=choice['points']+effect[0]
         player['cash']+=choice.get('gain',0)-choice['cost']
         player['score']+=points
-        player['history'][stage]={'option':option,'points':points,'why':effect[1]}
+        key=player['profile']['key']
+        blocked=choice.get('blocked',{}).get(key)
+        partial=choice.get('partial',{}).get(key)
+        player['history'][stage]={
+            'option':option,'points':points,'why':effect[1],
+            'status':'outside' if blocked else 'partial' if partial else choice['status'],
+            'blocked':blocked,'factor':blocked or partial,
+        }
     elif action=='vote' and player:
         option=data.get('option')
         if stage!=5 or type(option)!=int or not 0<=option<3:
